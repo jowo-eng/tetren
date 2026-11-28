@@ -458,7 +458,7 @@
  "パフェパズル … パフェができる問題を自動で作り、出されたミノだけで解きます": "PC puzzle — builds a board that can be cleared completely, to be solved with the pieces you are given.",
  "パフェの手順を自分で考えたい": "Work out a Perfect Clear by yourself",
  "パフェパズル。パフェができる問題を自動で作ります。やさしい（2〜4段・3手）／ふつう（4段・4手）／むずかしい（4段・6手）／開幕パフェ積み（1巡目を積み終えた形）から選べ、できなければ「答えを見る」で手順が出ます": "PC puzzle. It builds a board that can be cleared completely — Easy (2–4 rows, 3 pieces), Normal (4 rows, 4 pieces), Hard (4 rows, 6 pieces) or Opening stack (the shape left after the first bag). If you get stuck, Show the answer lays out the solution.",
- "モード … DPCセット・ミノ欠け・パフェパズル・REN・デカミノ・マラソン・40LINE・せりあがり": "Mode — DPC setup, Custom bag, PC puzzle, C4W, Big pieces, Marathon, 40 LINE and Garbage.",
+ "モード … DPCセット・ミノ欠け・パフェパズル・ドネイトパズル・REN・デカミノ・マラソン・40LINE・せりあがり": "Mode — DPC setup, Custom bag, PC puzzle, Donation puzzle, C4W, Big pieces, Marathon, 40 LINE and Garbage.",
  "DPCセット・ミノ欠け・パフェ探索・パフェパズル・デカミノ・REN・せりあがり … 練習のモード": "DPC setup, Custom bag, PC finder, PC puzzle, Big pieces, C4W and Garbage — the practice modes.",
  "DPC": "DPC",
  "DPCセット。選んだミノをHOLDした状態にして、ミノの順番をリセットします": "DPC setup. Puts the piece you choose into hold and deals the pieces again from the start.",
@@ -483,5 +483,12 @@
  "前の問題": "Previous",
  "ONにすると、動かしたときにほかのボタンの辺や中心、画面の端にピタッと吸い付きます。ボタンどうしの間隔も等間隔にそろい、大きさも近いボタンにそろいます": "With this on, a button you drag sticks to the edges and centres of the other buttons and to the edges of the screen. It also snaps to even spacing between buttons, and resizing snaps to a nearby button’s size.",
  "地形編集・⇄ 反転・記録・復元 … 地形まわり": "Edit board, ⇄ Mirror, Save, Load — working with the board",
- "DPCセット・ミノ欠け・パフェ探索・パフェパズル・デカミノ・REN・せりあがり … 練習のモード。TD対策は「せりあがり」の中にあります": "DPC setup, Custom bag, PC finder, PC puzzle, Big pieces, C4W, Garbage — practice modes. TD defense is inside Garbage."
+ "DPCセット・ミノ欠け・パフェ探索・パフェパズル・ドネイトパズル・デカミノ・REN・せりあがり … 練習のモード。TD対策は「せりあがり」の中にあります": "DPC setup, Custom bag, PC finder, PC puzzle, Donation puzzle, Big pieces, C4W, Garbage — practice modes. TD defense is inside Garbage.",
+ "ドネイトパズル": "Donation puzzle",
+ "くぼみをミノでふさいで屋根にし、Tスピンダブルを打つ問題を自動で作ります。打ったあと、ふさいだ穴がまた開くのがドネイトです": "Builds a puzzle where you cover a pit with a piece to make a roof, then clear two lines with a T-spin. Afterwards the pit you covered opens up again — that is a donation.",
+ "最初の状態に戻して、見つけてある手順を出します": "Resets to the starting position and shows the solution that was found.",
+ "1つ前に出した問題に戻ります": "Go back to the previous problem.",
+ "くぼみをミノでふさいで屋根にし、Tスピンダブルを打つ問題。打ったあと、ふさいだ穴がまた開くのがドネイト。難しさ（準備のミノの数）を選べ、「前の問題」「次の問題」「答えを見る」で進めます": "A problem where you cover a pit with a piece to make a roof, then score a T-spin double. After the clear, the pit you covered opens up again — that is the donation. Pick a difficulty (the number of setup pieces) and move on with Previous, Next problem and Show the answer.",
+ "ドネイトを練習したい": "I want to practice donations",
+ "ドネイトパズル。くぼみをミノでふさいで屋根にし、Tスピンダブルを打つ問題を自動で作ります。できなければ「答えを見る」で手順が出ます": "Donation puzzle. It builds a problem where you cover a pit with a piece to make a roof, then score a T-spin double. If you get stuck, Show the answer lays out the solution."
 }
