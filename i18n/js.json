@@ -264,18 +264,5 @@
  "問題ごとに決めます": "Decided for each problem",
  "ゴースト・軸表示・グリッド・配置編集": "Ghost, axis, grid, edit layout",
  "地形編集（カラー・せり上げ・取り込み）": "Edit board (colour, shift, import)",
- "次 {0}段": "Next: {0} row(s)",
- "成功！": "Success!",
- "テンプレ: {0}": "Template: {0}",
- "成功 {0}回": "Successes: {0}",
- "デカミノ中は登録できません": "You cannot save while Big pieces is on.",
- "テンプレの名前を入れてください": "Enter a name for the template",
- "コードをコピーして共有してください": "Copy this code to share it",
- "コードを貼り付けてください": "Paste the code",
- "コードの形式が正しくありません": "That code is not valid.",
- "テンプレがありません。地形を作って登録してください": "No templates yet. Build a board and save it first.",
- "「{0}」を削除しますか？": "Delete “{0}”?",
- "「{0}」の完成形を登録しました": "Saved the final shape of “{0}”",
- "「{0}」を追加しました": "Added “{0}”",
- "コードをコピーしました": "Code copied"
+ "次 {0}段": "Next: {0} row(s)"
 }

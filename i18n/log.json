@@ -1,6 +1,4 @@
 {
- "「テンプレ練習」を追加。地形編集で作った盤面を「マイテンプレ」として登録して、何度でも置き直して練習できる。Tスピンでラインを消すと成功で、成功した回数も数える": "Added Templates. Save a board from the board editor as a My template and practice it again and again. Clearing a line with a T-spin counts as a success, and your successes are counted.",
- "テンプレは「コード」でコピーして共有できる。もらったコードは「コードから追加」で取り込める。置くたびに左右をランダムに反転する設定や、組んだあとの形（完成形）を重ねて見る機能もある": "Templates can be copied as a Code and shared, and a code you receive can be imported with Add from code. There is also a setting to mirror the board left/right at random each time, and a Final view that overlays the finished shape.",
  "スマホ版のせりあがりで、2段以上まとめて上がるときの穴継続率をPC版と同じにした。「複数段にする」がOFFでも、ライン設定の「複数段のときの穴継続率」を使う": "Mobile: when two or more garbage rows rise at once, the hole-repeat rate now matches the desktop version. The multi-row rate from Line settings is used even when Multi-row rise is off.",
  "スマホ版のせりあがりに「ライン設定」を追加。PC版と同じもので、1回のせりあがりで何段上げるかを段数ごとの割合で決められる。複数段のときの穴継続率も別に決められる。設定はPC版と共通": "Mobile: added Line settings under Garbage, the same as on desktop. Set how many rows rise each time as a percentage per row count, with a separate hole-repeat rate for multi-row rises. The setting is shared with the desktop version.",
  "せりあがりの予告「次 ○段」が、英語表示で2段以上のとき日本語のまま出ていたのを修正": "Fixed the garbage preview (“Next N rows”) staying in Japanese in English mode when it was two rows or more.",
