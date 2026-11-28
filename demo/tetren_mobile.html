@@ -69,7 +69,7 @@ canvas { display:block; }
 #boardCanvas { border:2px solid #374151; border-radius:2px; display:block; }
 #boardWrap { position:relative; line-height:0; }
 /* パフェパズルの「クリア！」。盤面の上に重ねる */
-#puzzleField {
+#puzzleField, #tprField {
   position:absolute; left:0; right:0; top:38%; z-index:4;
   text-align:center; pointer-events:none;
   font-size:30px; font-weight:bold; letter-spacing:2px; line-height:1.2;
@@ -458,18 +458,18 @@ input:checked + .tgl::after { transform:translateX(8px); }
 #cfgPanePuzzle .opt-step .rand-num { flex:1; min-width:0; }
 
 /* DPCセット（ミノを選んでHOLDに入れ、ツモを引き直す） */
-#dpcOverlay, #missOverlay, #aboutOverlay, #cfgOverlay, #tdOverlay, #digMultiOverlay, #swapOverlay, #helpOverlay {
+#dpcOverlay, #missOverlay, #aboutOverlay, #cfgOverlay, #tdOverlay, #digMultiOverlay, #swapOverlay, #helpOverlay, #tprOverlay {
   display:none; position:fixed; inset:0; z-index:30;
   background:rgba(4,6,12,0.88); align-items:center; justify-content:center; padding:14px;
 }
-#dpcOverlay.open, #missOverlay.open, #aboutOverlay.open, #cfgOverlay.open, #tdOverlay.open, #digMultiOverlay.open, #swapOverlay.open, #helpOverlay.open { display:flex; }
+#dpcOverlay.open, #missOverlay.open, #aboutOverlay.open, #cfgOverlay.open, #tdOverlay.open, #digMultiOverlay.open, #swapOverlay.open, #helpOverlay.open, #tprOverlay.open { display:flex; }
 /* 設定だけは、カンペ画像・パフェ手順・テンプレートの窓（300〜）より前に出す */
 #cfgOverlay { z-index:2000; }
-#dpcPanel, #missPanel, #aboutPanel, #cfgPanel, #tdPanel, #digMultiPanel, #swapPanel, #helpPanel {
+#dpcPanel, #missPanel, #aboutPanel, #cfgPanel, #tdPanel, #digMultiPanel, #swapPanel, #helpPanel, #tprPanel {
   background:#161c27; border:1px solid #374151; border-radius:10px;
   padding:12px; width:100%; max-width:340px;
 }
-#dpcPanel h2, #missPanel h2, #aboutPanel h2, #cfgPanel h2, #tdPanel h2, #digMultiPanel h2, #swapPanel h2, #helpPanel h2 { font-size:14px; color:#e5e7eb; text-align:center; margin-bottom:4px; }
+#dpcPanel h2, #missPanel h2, #aboutPanel h2, #cfgPanel h2, #tdPanel h2, #digMultiPanel h2, #swapPanel h2, #helpPanel h2, #tprPanel h2 { font-size:14px; color:#e5e7eb; text-align:center; margin-bottom:4px; }
 /* ===== 設定モーダル（PC版と同じ構成） ===== */
 /* 画面が狭いので、中身が増えたらパネルの中だけスクロールさせる */
 /* 設定だけは上端を固定して、中身が増えたぶんは下へ伸ばす。
@@ -575,6 +575,47 @@ input:checked + .tgl::after { transform:translateX(8px); }
 #digPreviewNext    { color:#93c5fd; }
 #digPreviewTimer   { color:#f472b6; }
 #digPreviewPending { color:#fca5a5; }
+
+/* ===== テンプレ練習 ===== */
+#tprPanel { max-height:92vh; overflow-y:auto; }
+#tprPanel .dpc-close { margin-top:8px; }
+#tprPanel .sub2 { font-size:10px; color:#9ca3af; line-height:1.6; margin-bottom:2px; }
+.tpr-h { font-size:11px; color:#9ca3af; margin:10px 0 4px; letter-spacing:0.5px; font-weight:bold; }
+.tpr-row { background:#111827; border:1px solid #374151; border-radius:6px; padding:6px 8px; margin-bottom:5px; }
+.tpr-name { font-size:12px; font-weight:bold; color:#e5e7eb; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.tpr-name small { font-size:10px; color:#4ade80; margin-left:6px; font-weight:normal; }
+.tpr-btns, .tpr-acts, .tpr-rand { display:flex; gap:4px; flex-wrap:wrap; }
+.tpr-btns { margin-top:5px; }
+.tpr-acts { margin-top:8px; }
+.tpr-rand { margin-top:8px; align-items:center; justify-content:space-between; }
+.tpr-btn {
+  flex:1 1 auto; min-width:0; padding:5px 6px; font-size:11px; font-weight:bold;
+  border:1px solid #4b5563; border-radius:5px; background:#374151; color:#e5e7eb;
+  cursor:pointer; white-space:nowrap;
+}
+.tpr-btn.go { background:#4f46e5; border-color:#4f46e5; color:#fff; }
+.tpr-btn.del { color:#fca5a5; }
+.tpr-btn:active { filter:brightness(1.2); }
+.tpr-rand .tpr-btn { flex:0 0 auto; }
+.tpr-chk { display:flex; align-items:center; gap:5px; font-size:11px; color:#d1d5db; cursor:pointer; }
+.tpr-empty { font-size:11px; color:#6b7280; padding:2px 0 4px; line-height:1.5; }
+#tprMsg { font-size:11px; margin-top:8px; line-height:1.4; }
+/* 盤面の外に出す、テンプレ練習中の表示 */
+#tprBar {
+  display:none; flex-direction:column; gap:4px;
+  background:#111827; border:1px solid #374151; border-radius:6px;
+  padding:5px 8px; font-size:11px; font-weight:bold; letter-spacing:0.3px;
+}
+#tprInfo { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+#tprName { color:#93c5fd; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#tprWins { color:#4ade80; white-space:nowrap; }
+#tprBtns { display:flex; gap:4px; }
+#tprBtns button {
+  flex:1; min-width:0; padding:4px 0; font-size:11px; font-weight:bold; white-space:nowrap;
+  background:#374151; color:#e5e7eb; border:1px solid #4b5563; border-radius:5px; cursor:pointer;
+}
+#tprBtns button.on { background:#b45309; border-color:#d97706; color:#fff; }
+#tprBtns button:active { filter:brightness(1.2); }
 .cfg-btns { display:flex; gap:8px; margin-top:10px; flex:0 0 auto; }
 .cfg-btns button {
   flex:1; padding:9px 0; border:none; border-radius:7px;
@@ -694,13 +735,13 @@ input:checked + .tgl::after { transform:translateX(8px); }
 }
 #overlay h1 { font-size:22px; margin-bottom:6px; text-align:center; }
 #overlay .sub { color:#9ca3af; font-size:12px; margin-bottom:20px; text-align:center; line-height:1.8; }
-#startBtn, #tdAgainBtn {
+#startBtn, #tdAgainBtn, #tprAgainBtn {
   background:#16a34a; color:#fff; border:none;
   padding:12px 44px; font-size:16px; border-radius:8px;
   cursor:pointer; font-weight:bold;
   min-width:230px; text-align:center;   /* 2つのボタンの大きさをそろえる */
 }
-#tdAgainBtn { background:#0891b2; }
+#tdAgainBtn, #tprAgainBtn { background:#0891b2; }
 #clearMsg {
   font-size:12px; text-align:center;
   pointer-events:none;
@@ -766,7 +807,7 @@ const I18N_EN = {
 "DPCセットの選択画面に 「ランダム」 を追加し、ミノ欠けと同じ 2×4 の並びにした": "Added Random to the DPC setup picker and laid it out 2×4, the same as Custom bag.",
 "DPCセット・ミノ欠け・パフェ探索・デカミノ・REN・せりあがり … 練習のモード": "DPC setup, Custom bag, PC finder, Big pieces, C4W and Garbage — the practice modes.",
 "DPCセット・ミノ欠け・パフェ探索・パフェパズル・デカミノ・REN・せりあがり … 練習のモード": "DPC setup, Custom bag, PC finder, PC puzzle, Big pieces, C4W and Garbage — the practice modes.",
-"DPCセット・ミノ欠け・パフェ探索・パフェパズル・デカミノ・REN・せりあがり … 練習のモード。TD対策は「せりあがり」の中にあります": "DPC setup, Custom bag, PC finder, PC puzzle, Big pieces, C4W, Garbage — practice modes. TD defense is inside Garbage.",
+"DPCセット・ミノ欠け・パフェ探索・パフェパズル・デカミノ・REN・せりあがり・テンプレ練習 … 練習のモード。TD対策は「せりあがり」の中にあります": "DPC setup, Custom bag, PC finder, PC puzzle, Big pieces, C4W, Garbage and Templates — practice modes. TD defense is inside Garbage.",
 "DPCセット再": "DPC setup again",
 "DROPボタンを、指を離した瞬間でなく押した瞬間に効くようにした（左回転・右回転・HOLD と同じ）。あわせて、配置編集でボタンをつかんだときに回転・HOLD・DROP が効いてしまうのをやめた": "The DROP button now fires the moment you press it, not when you lift your finger (same as rotate left / rotate right / HOLD). Rotate, HOLD and DROP also no longer fire while you are dragging a button in layout edit mode.",
 "DT砲": "DT Cannon",
@@ -933,9 +974,12 @@ const I18N_EN = {
 "。0にすると一気に端まで動きます。単位を押すとフレーム表示に変わります": ". Set it to 0 to move all the way instantly. Tap the unit to switch to frames.",
 "「1欠け」を 「ミノ欠け」 に改称（ボタン・ダイアログ見出し・ツールチップ）": "Renamed One missing to Custom bag on the button, the dialog heading and the tooltip.",
 "「NEXT・HOLDを1クリックで差し替え」スイッチを追加（設定の「その他」）": "Added a Single-click to replace NEXT/HOLD switch under Other in the settings.",
+"「{0}」の完成形を登録しました": "Saved the final shape of “{0}”",
 "「{0}」を削除しました": "Deleted “{0}”",
 "「{0}」を削除します。もう一度 × を押してください": "This will delete “{0}”. Press × once more to confirm.",
+"「{0}」を削除しますか？": "Delete “{0}”?",
 "「{0}」を登録しました": "Saved as “{0}”",
+"「{0}」を追加しました": "Added “{0}”",
 "「⇄ 反転」 を追加。いまの地形を左右反転する": "Added ⇄ Mirror, which flips the current board left to right.",
 "「❓ 使い方」ボタンを ⚙ 設定 の下へ移し、色もほかのボタンと同じにそろえた（PC版・スマホ版とも）": "The ❓ How to use button moved below ⚙ Settings, and it now has the same colour as the other buttons (both the desktop and mobile builds).",
 "「❓ 使い方」ボタンを追加（PC版は ⚙ 設定 の上、スマホ版は左の列の ⚙ 設定 の上）。「はじめに」「画面の見かた」「やりたいこと別」の3つのタブで、ミノの動かし方・地形の作り方・やり直し方、どの枠に何があるか、やりたいことから使うボタンを引く表を出す。使わない人は設定の「表示」で隠せる": "Added a ❓ How to use button (above ⚙ Settings on desktop, and above ⚙ Settings in the left column on mobile). Its three tabs — Start here, Screen guide and What do you want to do? — cover how to move a piece, build a board and start over, what sits in each panel, and a table that takes you from what you want to practise to the button for it. It can be hidden under Display in the settings.",
@@ -948,8 +992,10 @@ const I18N_EN = {
 "「せりあがり▼」も1行に収まるよう文字を少し詰めた": "Tightened Garbage ▼ slightly so it fits on one line.",
 "「せりあがり」ボタンの表記を 「せりあがり▼」 にした（開いている間は▲）": "The Garbage button now reads Garbage ▼, and ▲ while it is open.",
 "「カンペ画像」を1行表示にした（2行で折り返していた）": "Reference image now fits on one line; it used to wrap onto two.",
+"「コード」で友だちに渡したり、もらったコードを追加したりもできます。": "Use Code to share a template, or add one you were given.",
 "「テトリス 練習サイト」ではAI概要にもWeb検索20位以内にも出ない": "For \"tetris practice site\" it appears neither in the AI overview nor in the top 20 web results.",
 "「テトリス 練習ツール」ではAIによる概要の1番目に出る（説明文がそのまま引用されている）": "For \"tetris practice tool\" it comes first in the AI overview, quoting the description as is.",
+"「テンプレ練習」を追加。地形編集で作った盤面を「マイテンプレ」として登録して、何度でも置き直して練習できる。Tスピンでラインを消すと成功で、成功した回数も数える": "Added Templates. Save a board from the board editor as a My template and practice it again and again. Clearing a line with a T-spin counts as a success, and your successes are counted.",
 "「デカミノモード」「RENモード」の「モード」を外した（デカミノ／REN）": "Dropped \"mode\" from Big pieces mode and REN mode.",
 "「デザイン」の4項目の行間を詰めた（8px → 3px）": "Tightened the spacing of the four Display rows (8px → 3px).",
 "「デザイン」の4項目（ゴースト・軸表示・グリッド・配置編集）を一回り小さくした": "Made the four Display rows (ghost, axis, grid, edit layout) a notch smaller.",
@@ -1069,6 +1115,7 @@ const I18N_EN = {
 "へ": "to",
 "ほか32件": "and 32 more",
 "ほぼ透明": "Nearly invisible",
+"まだありません。地形を作って「いまの地形を登録」を押してください": "None yet. Build a board, then press Save the current board.",
 "まだミノを選んでいません（押すと選択画面が開きます）": "No piece chosen yet (press to open the picker)",
 "まもなく": "Soon",
 "むずかしい": "Hard",
@@ -1129,6 +1176,12 @@ const I18N_EN = {
 "コントローラ": "Gamepad",
 "コントローラが見つかりません。接続してから、どれかボタンを押してください。": "No gamepad found. Connect one and press any button.",
 "コントローラの設定を、独立したタブから キーコンフィグの中 へ移した": "Moved the gamepad settings from their own tab into the key config.",
+"コード": "Code",
+"コードから追加": "Add from code",
+"コードの形式が正しくありません": "That code is not valid.",
+"コードをコピーして共有してください": "Copy this code to share it",
+"コードをコピーしました": "Code copied",
+"コードを貼り付けてください": "Paste the code",
 "ゴースト": "Ghost",
 "ゴーストと操作中のミノを検出できるようにした。ぷよテトのゴーストは「暗い半透明＋ドット模様」で描かれており、セル中央の代表色では暗いマスに見えてしまうため、明るい側の画素の色でも判定するようにした": "The ghost and the active piece are now detected. The game draws its ghost as a dark translucent dotted pattern, which looks like a dark cell when sampled at the centre, so the brighter pixels are taken into account as well.",
 "ゴースト・軸表示・グリッド … 表示の入切。「配置編集」をONにすると、ボタンや枠をドラッグで動かせます": "Ghost, Axis, Grid — turn each on or off. Turn on Edit layout to drag the buttons and panels where you want them.",
@@ -1186,6 +1239,11 @@ const I18N_EN = {
 "テト練は、好きな地形を自分で作って、同じ場面を何度でも練習できるテトリスの練習ツールです。まずは次の3つを押さえれば使えます。": "Tetren is a Tetris practice tool: build any board you like and replay the same situation as often as you want. These three things are all you need to get going.",
 "テト練（スマホ版）": "Tetren (mobile)",
 "テンプレ": "Template",
+"テンプレ: {0}": "Template: {0}",
+"テンプレがありません。地形を作って登録してください": "No templates yet. Build a board and save it first.",
+"テンプレの名前を入れてください": "Enter a name for the template",
+"テンプレは「コード」でコピーして共有できる。もらったコードは「コードから追加」で取り込める。置くたびに左右をランダムに反転する設定や、組んだあとの形（完成形）を重ねて見る機能もある": "Templates can be copied as a Code and shared, and a code you receive can be imported with Add from code. There is also a setting to mirror the board left/right at random each time, and a Final view that overlays the finished shape.",
+"テンプレを再開": "Resume template",
 "テンプレートに「◀ 前の巡」「次の巡 ▶」を追加し、1巡目と2巡目を行き来できるようにした": "Added ◀ Previous bag and Next bag ▶ to templates, so you can move between the first and second bags.",
 "テンプレートの反転を別の窓にも出す": "Show the mirrored template in a second window",
 "テンプレートの窓から 並び と 削除 のボタンを外し、絵に場所を回した。複数パターンの並べ方（横／縦）は、絵が大きくなるほうを窓ごとに自動で選ぶ。削除はカンペ画像のテンプレート一覧から、名前の右の × を2回押して行う。あわせて余白とボタンを詰め、マスの既定を 20 → 24px にして、窓に占める絵の割合を広げた（5段の形で 52% → 60%）。◀ 前の巡・次の巡 ▶ は色を落として控えめにした": "Removed the Layout and Delete buttons from the template window and gave the space to the picture. Multi-pattern templates now lay themselves out side by side or stacked, whichever makes the picture bigger, per window. Deleting is done from the template list in the reference image dialog: press the × next to the name twice. Padding and buttons were tightened and the default cell went from 20 to 24px, so the picture takes up more of the window (52% to 60% for a five-row shape). The bag arrows are toned down.",
@@ -1193,9 +1251,12 @@ const I18N_EN = {
 "テンプレートの窓の右上に 判定 スイッチを追加（既定ON）": "Added a Check switch at the top right of the template window (on by default).",
 "テンプレートの窓を既定で小さめ（マス 26→20px）にし、画面の左側に出すようにした": "The template window now opens smaller by default (cells 26px → 20px) and on the left of the screen.",
 "テンプレート名を押したら、地形とミノ順をリセットしてから出すようにした（開幕から試せる）": "Choosing a template now resets the board and the piece order first, so you can try it from the opening.",
+"テンプレ練習": "Templates",
+"テンプレ練習を終えます（盤面はそのまま）": "End template practice (the board stays as it is)",
 "デカミノ": "Big pieces",
 "デカミノの入切": "Toggle big pieces",
 "デカミノ中は判定できません": "Cannot check while big pieces are on",
+"デカミノ中は登録できません": "You cannot save while Big pieces is on.",
 "デザイン": "Display",
 "デザインに「グリッド」のON/OFFスイッチを追加。盤面のマス目の線を消せるようにした": "Added a Grid switch under Display, so the grid lines on the board can be turned off.",
 "デフォルトに戻す": "Reset to default",
@@ -1279,6 +1340,7 @@ const I18N_EN = {
 "ボタンを押す…": "Press a button...",
 "ボタンを長押しすると、そのボタンの説明が出ます。使わないボタンは ⚙ 設定 の「表示」で隠せます。": "Press and hold a button to see what it does. Buttons you never use can be hidden in ⚙ Settings → Display.",
 "ボタン操作": "On-screen buttons",
+"マイテンプレ": "My templates",
 "マウス・キーボードでの操作はこれまでどおり使えます。": "Mouse and keyboard still work as before.",
 "マスごとに「何手目で置いたか」を持たせ、描くときの濃さに使っている": "Each cell now records which step placed it, and that is used for how strongly it is drawn.",
 "マス数が合いません（4の倍数で10に届かない）": "The cell count does not work out (it must be a multiple of 4 and under 10)",
@@ -1344,7 +1406,7 @@ const I18N_EN = {
 "モノクローム": "Monochrome",
 "モード": "Mode",
 "モード … DPCセット・ミノ欠け・REN・デカミノ・マラソン・40LINE・せりあがり": "Mode — DPC setup, Custom bag, C4W, Big pieces, Marathon, 40 LINE and Garbage.",
-"モード … DPCセット・ミノ欠け・パフェパズル・REN・デカミノ・マラソン・40LINE・せりあがり": "Mode — DPC setup, Custom bag, PC puzzle, C4W, Big pieces, Marathon, 40 LINE and Garbage.",
+"モード … DPCセット・ミノ欠け・パフェパズル・REN・デカミノ・マラソン・40LINE・せりあがり・テンプレ練習": "Mode — DPC setup, Custom bag, PC puzzle, C4W, Big pieces, Marathon, 40 LINE, Garbage and Templates.",
 "モードに 「40LINE」 を追加（マラソンの下）。40ライン消すまでの時間を計る": "Added 40 LINE to the modes, below Marathon, which times how long you take to clear 40 lines.",
 "モードの排他をそろえた。せりあがり・REN・デカミノ・マラソン・40LINE のどれかをONにすると、ほかは全部OFFになる。これまでは40LINEだけせりあがりを切らず、マラソンは40LINEしか切らない、とちぐはぐだった": "Tidied up how the modes exclude each other. Turning on any of Garbage, REN, Big pieces, Marathon or 40 LINE now switches all the others off. Until now 40 LINE alone left Garbage running, and Marathon only switched off 40 LINE.",
 "ライン": "Lines",
@@ -1357,6 +1419,7 @@ const I18N_EN = {
 "ランダムに{0}個抜きます。「開始」で始まります。": "{0} pieces will be taken out at random. Press Start to begin.",
 "ランダムに選んだミノで、もう一度DPCセットします（ミノは毎回引き直します）": "Runs the DPC setup again with random pieces (drawn fresh each time)",
 "ランダムに選んだミノをHOLDしてセットします（↻ でそのたびに引き直します）": "Puts a random piece in Hold and sets up (↻ draws again each time)",
+"ランダム出題": "Random pick",
 "リスタート": "Restart",
 "リスタートとミノ欠け再セットは、キーボードと同じくゲームオーバー中でも反応する": "Restart and Custom bag again respond during a game over, just as on the keyboard.",
 "リセット": "Reset",
@@ -1410,11 +1473,13 @@ const I18N_EN = {
 "先行回転（IRS）": "Initial rotation (IRS)",
 "全体　{0}（1手目は{1}ミノ）": "Overview - {0} (first is {1})",
 "全部は抜けません。6個までにしてください。": "You cannot remove them all. Up to 6, please.",
+"公式テンプレ": "Official templates",
 "出現位置がふさがっているときに、1段上（21段目）に出すようにした。真ん中の20段目が埋まっていても、ぷよテトと同じようにその上にミノが出るので、すぐにゲームオーバーにならない（PC版・スマホ版とも）": "When the spawn position is blocked, the piece now appears one row higher (row 21). With the middle of row 20 filled the piece still comes out above it, just as in Puyo Puyo Tetris, instead of ending the game at once (both the desktop and mobile builds).",
 "初期値に戻す": "Reset to default",
 "判定": "Check",
 "判定の結果に手数も出すようにした（「パフェできます（7手・106ms）」）": "The check result now includes the number of moves (\"Perfect Clear possible (7 moves, 106ms)\").",
 "判定は いまのツモ順（操作中＋NEXT＋この巡の残り＝7手ぶん）でカンペどおりに置けるか を調べる": "The check looks at whether your current pieces (active plus NEXT plus the rest of the bag, seven in all) can follow the reference.",
+"別のテンプレを出します": "Deal a different template",
 "別の画像": "Another image",
 "別画面を出していて2枚が画面に入らないときは、両方を縮めて上下に収めるようにした。これまでは少しずらして重ねていた": "When the second window is open and the two do not fit, both are now shrunk and stacked instead of being offset and overlapped.",
 "別画面を閉じる": "Close the second window",
@@ -1422,6 +1487,7 @@ const I18N_EN = {
 "利用についての案内と、バージョン履歴を出します": "Shows the terms of use and the version history.",
 "制限時間": "Time limit",
 "制限時間で打ち切ったので、ほかにも手順があるかもしれません。": "The search hit the time limit, so there may be other solutions.",
+"削除": "Delete",
 "前の候補": "Previous solution",
 "前の問題": "Previous",
 "前の手": "Previous step",
@@ -1451,6 +1517,7 @@ const I18N_EN = {
 "右移動": "Move right",
 "合計": "Total",
 "合計がちょうど100％になるように割り振り直します": "Rebalance the chances so they add up to 100%",
+"同じテンプレを置き直します": "Set the same template again",
 "同じミノが2つ以上あるテンプレート（2巡目など）で判定が必ずNGになっていたのを修正": "Fixed the check always failing for templates that use the same piece twice, such as second bags.",
 "同じ列に穴が続く確率を上げる（100%＝毎回同じ列）": "Raise the chance of the hole staying in the same column (100% = always the same)",
 "同じ列に穴が続く確率を下げる（10%＝完全ランダム）": "Lower the chance of the hole staying in the same column (10% = fully random)",
@@ -1482,6 +1549,9 @@ const I18N_EN = {
 "地形編集ONのときに出る「カラー」の見出しを外した（パレットはそのまま）": "Removed the Colour heading shown while Edit board is on; the palette stays.",
 "地形編集がONのあいだは、クリック・ドラッグでブロックを置けます": "While Edit board is on, click or drag to place blocks.",
 "地形編集がONのあいだは、タップ・なぞりでブロックを置けます": "While Edit board is on, tap or swipe to place blocks.",
+"地形編集で作った盤面をテンプレとして登録し、何度も練習できます。Tスピンでラインを消すと成功。コードで共有もできます": "Save boards from the board editor as templates and practice them again and again. Clear a line with a T-spin to succeed. You can share templates with a code.",
+"地形編集で作った盤面をテンプレとして登録し、何度も練習できます。Tスピンでラインを消すと成功です。": "Save boards you made in the board editor as templates and practice them as many times as you like. Clearing a line with a T-spin counts as a success.",
+"地形編集で作った盤面をテンプレとして登録して、何度も練習します": "Save boards from the board editor as templates and practice them again and again",
 "地形編集のチェックボックスが、設定から戻したときに見た目へ反映されていなかったのを修正": "Fixed the Edit board checkbox not reflecting the setting when you came back from the settings.",
 "地形編集の入り切りが保存されないのを修正": "Fixed the Edit board switch not being saved.",
 "地形編集の入切": "Toggle Edit board",
@@ -1494,6 +1564,9 @@ const I18N_EN = {
 "妥協系①": "Compromise 1",
 "妥協系②": "Compromise 2",
 "完全透明": "Invisible",
+"完成形": "Final",
+"完成形あり": "Final saved",
+"完成形にする": "Save as final",
 "完成（{0}）": "Done ({0})",
 "対象に ミノを捨てる・戻す・リセット を追加。合計10個になった": "Added Discard, Undo and Reset to the list, making ten in all.",
 "履歴が無くなっても、ひとつ前の巡のテンプレートを辿って戻れるようにした": "Even with no history left, you can go back through the template of the previous bag.",
@@ -1520,6 +1593,7 @@ const I18N_EN = {
 "左右の連打間隔（ARR）": "Auto-shift interval (ARR)",
 "左右を押してから自動で動き出すまでの待ち時間。": "Delay before auto-shift starts after you press left or right.",
 "左右キーを長押ししても自動連打が効かなくなることがある問題を修正": "Fixed auto-shift sometimes not kicking in when you held the left or right key.",
+"左右ランダム反転": "Random mirror",
 "左右反転した形を、もう1枚の窓に出します。閉じると、このボタンがまた出ます": "Opens the mirrored shape in a second window. Close it and this button comes back.",
 "左右反転込み": "With mirror",
 "左右移動がブラウザのキーリピートと DAS/ARR の二重入力になっていたのをやめ、DAS/ARR に一本化した": "Left and right were being driven by both the browser key repeat and DAS/ARR; it is DAS/ARR alone now.",
@@ -1537,6 +1611,8 @@ const I18N_EN = {
 "復元のたびにランダムで決める": "Draws a random piece on every Restore",
 "復元時のHOLD選択画面で、下にあった「ランダム」をミノ選択欄へ移し 2×4 にそろえた": "In the Hold picker on Restore, Random moved from the bottom into the piece list, laid out 2×4.",
 "復元：HOLDに入れるミノ": "Restore: the piece to put in Hold",
+"成功 {0}回": "Successes: {0}",
+"成功！": "Success!",
 "戻す": "Undo",
 "戻す ↩": "Undo ↩",
 "手": " moves",
@@ -1602,6 +1678,7 @@ const I18N_EN = {
 "次の巡を見ます（2巡目が複数あるときは押すたびに切り替わります）": "Shows the next bag (press again to cycle when there are several second bags)",
 "次の手": "Next step",
 "次の段も同じ列に穴を開ける確率。10%でほぼランダムになります": "Chance that the next row has its hole in the same column. At 10% it is practically random.",
+"次へ": "Next",
 "残ったミノから毎回ランダムに選ぶ": "Pick at random from the remaining pieces each time",
 "残り{0}手": "{0} left",
 "段": " rows",
@@ -1684,6 +1761,9 @@ const I18N_EN = {
 "約2フレーム": "about 2 frames",
 "素直なバックトラック。盤面もミノ列も決まっているので探索範囲は小さい": "Plain backtracking. With the board and the piece order both fixed, the search space is small.",
 "紹介・動画・配信でのご利用は自由です。許可のご連絡も不要です。": "You are free to use it in articles, videos and streams. No permission needed.",
+"終了": "End",
+"組んだあとの形を重ねて見せます": "Overlay the finished shape on the board",
+"練習": "Practice",
 "練習したい場面を自分で作れるのが、このサイトの中心です。ブロックの色は、下に出るパレットで選びます。": "Building the situation you want to practise is what this site is for. Pick the block colour from the palette that appears below.",
 "練習したい場面を自分で作れるのが、このサイトの中心です。ブロックの色は、左の列にある色のパレットで選びます。": "Building the situation you want to practise is what this site is for. Pick the block colour from the palette in the left column.",
 "縦の短い端末で、盤面の下の「ミノ捨てる」「戻す ↩」が画面からはみ出して押せなくなっていたのを修正。入り切らないときは操作ボタンのほうを低くして、全部が画面に収まるようにした": "Fixed Discard and Undo being pushed off the bottom of the screen, and so out of reach, on devices without much vertical room. When everything will not fit, the control buttons are made shorter so that all of them stay on screen.",
@@ -2247,6 +2327,9 @@ if (document.readyState === 'loading') {
     <div id="dig-info"></div>
     </div>
     </div>
+    <button class="side-btn" id="tplPracBtn" data-ui="tpl" style="width:100%;margin-top:2px;white-space:nowrap;"
+      title="地形編集で作った盤面をテンプレとして登録して、何度も練習します"
+      onclick="openTpr()">テンプレ練習</button>
     <button class="side-btn" data-ui="shot" onclick="openShot()" style="margin-top:2px;white-space:nowrap;">カンペ画像</button>
     <button class="side-btn" data-ui="reset" onclick="startGame()"
       style="margin-top:2px;">リセット</button>
@@ -2283,6 +2366,8 @@ if (document.readyState === 'loading') {
       <canvas id="boardCanvas"></canvas>
       <!-- パフェパズルの「クリア！」。盤面の真ん中に重ねて出す -->
       <div id="puzzleField"></div>
+      <!-- テンプレ練習の「成功！」 -->
+      <div id="tprField"></div>
       <!-- TD中空け対策の READY / GO! -->
       <div id="tdMsg"><div id="tdMsgMain"></div><div id="tdMsgNote"></div></div>
     </div>
@@ -2341,6 +2426,16 @@ if (document.readyState === 'loading') {
       <span id="digPreviewNext"></span>
       <span id="digPreviewTimer"></span>
       <span id="digPreviewPending"></span>
+    </div>
+    <!-- テンプレ練習中の表示。盤面の外に出して、地形と重ならないようにする -->
+    <div id="tprBar">
+      <div id="tprInfo"><span id="tprName"></span><span id="tprWins"></span></div>
+      <div id="tprBtns">
+        <button onclick="tprAgain();this.blur()" title="同じテンプレを置き直します">もう一度</button>
+        <button id="tprNextBtn" onclick="tprNext();this.blur()" title="別のテンプレを出します">次へ</button>
+        <button id="tprFinalBtn" onclick="tprToggleFinal();this.blur()" title="組んだあとの形を重ねて見せます">完成形</button>
+        <button onclick="tprEnd();this.blur()" title="テンプレ練習を終えます（盤面はそのまま）">終了</button>
+      </div>
     </div>
 
     <div id="opts" data-ui="undoDiscard">
@@ -2573,6 +2668,33 @@ if (document.readyState === 'loading') {
   </div>
 </div>
 
+<!-- テンプレ練習: 地形をテンプレとして登録して、何度も置き直して練習する -->
+<div id="tprOverlay" onclick="if(event.target===this)closeTpr()">
+  <div id="tprPanel">
+    <h2>テンプレ練習</h2>
+    <div class="sub2">
+      地形編集で作った盤面をテンプレとして登録し、何度も練習できます。Tスピンでラインを消すと成功です。<br>
+      「コード」で友だちに渡したり、もらったコードを追加したりもできます。
+    </div>
+    <div id="tprBuiltinSec" style="display:none;">
+      <div class="tpr-h">公式テンプレ</div>
+      <div id="tprBuiltin"></div>
+    </div>
+    <div class="tpr-h">マイテンプレ</div>
+    <div id="tprMine"></div>
+    <div class="tpr-acts">
+      <button class="tpr-btn go" onclick="tprRegister();this.blur()">いまの地形を登録</button>
+      <button class="tpr-btn" onclick="tprAddFromCode();this.blur()">コードから追加</button>
+    </div>
+    <div id="tprMsg" style="display:none;"></div>
+    <div class="tpr-rand">
+      <label class="tpr-chk"><input type="checkbox" id="tprMirror" onchange="setTprMirror(this.checked)">左右ランダム反転</label>
+      <button class="tpr-btn go" onclick="tprRandomPick(null);this.blur()">ランダム出題</button>
+    </div>
+    <button class="dpc-close" onclick="closeTpr()">閉じる</button>
+  </div>
+</div>
+
 <!-- このサイトについて（非公式である旨と利用条件） -->
 <!-- 使い方（はじめて来た人への案内） -->
 <div id="helpOverlay" onclick="if(event.target===this)closeHelp()">
@@ -2626,7 +2748,7 @@ if (document.readyState === 'loading') {
         <li>ゴースト・軸表示・グリッド・配置編集 … 画面の見た目とボタンの配置</li>
         <li>落下設定 … 自然に落ちる速さ（0G＝落ちない、20G＝一瞬で下まで）</li>
         <li>地形編集・⇄ 反転・記録・復元 … 地形まわり</li>
-        <li>DPCセット・ミノ欠け・パフェ探索・パフェパズル・デカミノ・REN・せりあがり … 練習のモード。TD対策は「せりあがり」の中にあります</li>
+        <li>DPCセット・ミノ欠け・パフェ探索・パフェパズル・デカミノ・REN・せりあがり・テンプレ練習 … 練習のモード。TD対策は「せりあがり」の中にあります</li>
         <li>カンペ画像 … 参考画像や開幕テンプレートを画面に重ねて出します</li>
         <li>リセット・地形のみ・ミノ順のみ … やり直し</li>
         <li>⚙ 設定 … スキン・操作まわりの細かい設定、画面に出すボタンの選択</li>
@@ -2721,6 +2843,8 @@ if (document.readyState === 'loading') {
             <td>1回のせりあがりで何段上げるかを、段数ごとの割合で決めます</td></tr>
         <tr><th>TD対策</th>
             <td>相手のTST→TSD→RENを再現して、受け方を練習します</td></tr>
+        <tr><th>テンプレ練習</th>
+            <td>地形編集で作った盤面をテンプレとして登録し、何度も練習できます。Tスピンでラインを消すと成功。コードで共有もできます</td></tr>
         <tr><th>ミノ設置／時間経過</th>
             <td>せりあがるきっかけを、置いたミノの数にするか、経過した秒数にするかを選びます</td></tr>
         <tr><th>間隔 ‹ ›</th>
@@ -2798,6 +2922,7 @@ if (document.readyState === 'loading') {
     </div>
     <div class="cfg-pane" id="aboutPaneLog">
     <div class="ver-log">
+<div class="vl-item"><div class="vl-head"><span class="vl-no">v2.18.0 / 2.17.0</span><span class="vl-date">2026-11-28</span></div><ul><li>「テンプレ練習」を追加。地形編集で作った盤面を「マイテンプレ」として登録して、何度でも置き直して練習できる。Tスピンでラインを消すと成功で、成功した回数も数える</li><li>テンプレは「コード」でコピーして共有できる。もらったコードは「コードから追加」で取り込める。置くたびに左右をランダムに反転する設定や、組んだあとの形（完成形）を重ねて見る機能もある</li></ul></div>
 <div class="vl-item vl-patch"><div class="vl-head"><span class="vl-no">v2.17.1 / 2.16.1</span><span class="vl-date">2026-11-16</span></div><ul><li>スマホ版のせりあがりで、2段以上まとめて上がるときの穴継続率をPC版と同じにした。「複数段にする」がOFFでも、ライン設定の「複数段のときの穴継続率」を使う</li></ul></div>
 <div class="vl-item"><div class="vl-head"><span class="vl-no">v2.17.0 / 2.16.0</span><span class="vl-date">2026-11-16</span></div><ul><li>スマホ版のせりあがりに「ライン設定」を追加。PC版と同じもので、1回のせりあがりで何段上げるかを段数ごとの割合で決められる。複数段のときの穴継続率も別に決められる。設定はPC版と共通</li><li>せりあがりの予告「次 ○段」が、英語表示で2段以上のとき日本語のまま出ていたのを修正</li></ul></div>
 <div class="vl-item"><div class="vl-head"><span class="vl-no">v2.16.0 / 2.15.0</span><span class="vl-date">2026-11-16</span></div><ul><li>スマホ版の「せりあがり」をPC版と同じ作りにした。「せりあがり▼」を押すと設定が開き、中の「スタート」で始める（これまでは押した時点で始まっていた）。「TD対策」もこの中に移した。ほかのモードを押すと設定は閉じる</li><li>配置編集のスナップは、ボタンどうしをぴったり付けるほうを優先するようにした。となりのボタンに近づけるとまず すき間なしで付き、少し離すと等間隔の位置に合う</li></ul></div>
@@ -3403,6 +3528,8 @@ if (document.readyState === 'loading') {
   <button id="startBtn">スタート</button>
   <!-- TD中空け対策で力尽きたときだけ出す。押すと同じ設定でやり直す -->
   <button id="tdAgainBtn" onclick="tdStart()" style="margin-top:10px;display:none;">TD対策を再開</button>
+  <!-- テンプレ練習で力尽きたときだけ出す。押すと同じテンプレをもう一度置く -->
+  <button id="tprAgainBtn" onclick="tprResume()" style="margin-top:10px;display:none;">テンプレを再開</button>
 </div>
 
 <script>
@@ -5135,6 +5262,7 @@ function setPuzzleLevel(id){
 // モードの出入り
 function togglePuzzle(){
   closeDigPanel();
+  tprEnd();   // テンプレ練習は、ほかのモードを始めたら終わらせる
   if(puzzleMode){ stopPuzzle(); return; }
   puzzleId=opts.puzzleLevel||'normal';   // 設定で決めた難しさから始める
   // ほかのモードとは同時に使えない
@@ -6449,6 +6577,7 @@ function loadDigSetting(){
   updateDigIntervalDisplay();
 }
 function toggleDigMode(){
+  tprEnd();   // テンプレ練習は、ほかのモードを始めたら終わらせる
   if(puzzleMode) stopPuzzle();   // 別の練習を始めるので、パフェパズルは抜ける
   digMode=!digMode; digCount=0;
   timeDigLastTs=0;
@@ -7095,6 +7224,7 @@ function lock(){
   if(cleared>0){ren++;}else{ren=0;}
   const wasB2B=b2b;          // 相殺の計算に使う（addScoreで更新される前の値）
   addScore(cleared,tSpin,isPerfect);
+  if(tprActive && tSpin === 'full' && cleared > 0) tprSuccess();   // テンプレ練習: Tスピン（miniでない）でラインを消せたら成功
   // せりあがり（ミノごと）。TD中空け対策の最中は止めておく
   if(digMode && digTriggerType==='mino' && !tdActive){
     digCount++; updateDigCounter();
@@ -7237,6 +7367,7 @@ function restoreRenWalls(){
   for(let r=REN_WALL_TOP;r<TROW;r++) for(const c of REN_WALL_COLS) board[r][c]=GARBAGE_COLOR;
 }
 function toggleDekaMode(){
+  tprEnd();   // テンプレ練習は、ほかのモードを始めたら終わらせる
   closeDigPanel();
   if(puzzleMode) stopPuzzle();   // パフェパズルとは同時に使えない
   dekaMode=!dekaMode;
@@ -7257,6 +7388,7 @@ function toggleDekaMode(){
   spawn(); draw();
 }
 function toggleRenMode(){
+  tprEnd();   // テンプレ練習は、ほかのモードを始めたら終わらせる
   closeDigPanel();
   if(puzzleMode) stopPuzzle();   // パフェパズルとは同時に使えない
   renMode=!renMode;
@@ -7359,6 +7491,7 @@ function drawBoard(){
       boardCtx.restore();
     }
   }
+  tprDrawFinal();   // テンプレ練習の完成形を半透明で重ねる
 }
 
 // HOLD/NEXT に描くミノの1マスの大きさ。initLayout() が盤面の大きさから決める。
@@ -7576,6 +7709,7 @@ addDoubleTap(nextCanvas, e => {
   openSwap({ kind:'next', index: Math.max(0, Math.min(NEXT_SHOW - 1, i)) });
 });
 function setDpcHold(type){
+  tprEnd();   // 別の地形から始めるので、テンプレ練習は終わらせる
   if(puzzleMode) stopPuzzle();   // 別の練習を始めるので、パフェパズルは抜ける
   lastDpcType=type; updateDpcAgainBtn();   // 「ランダム」は '?' のまま覚えて、↻ で毎回引き直す
   // 地形リセット（せりあがりの穴位置・Undo履歴・RENもここで初期化）
@@ -8315,10 +8449,328 @@ document.addEventListener('keyup',e=>{
   if (kcMatch('softDrop', e.code)) downHeld=false;
 });
 
+// ===== テンプレ練習 =====
+// 地形編集で作った盤面を「テンプレ」として登録し、何度でも置き直して練習する。
+// テンプレは { n:名前, b:[盤面の行…], f:[完成形の行…]（省略可） }。
+// 行は上から下・各10文字。 . = 空、 I J L O S Z T = ミノの色、 G = おじゃま（灰色）。
+// 地形として使う行（下から、ブロックのある一番上の段まで）だけを持つ。
+// 自分で登録したぶんは localStorage の tetren_templates に入る（PC版・スマホ版で共通）。
+// 公式テンプレはここへ書き足す（例: { n:'名前', b:['..........', …], f:[…] }）。
+const TPL_BUILTIN = [];
+const TPR_KEY = 'tetren_templates';
+const TPR_MIRROR_KEY = 'tetren_templates_mirror';   // 「左右ランダム反転」のON/OFF
+const TPR_MIRROR_MAP = { L:'J', J:'L', S:'Z', Z:'S' };   // 左右に映すと入れ替わるミノ
+let tprUser = [];            // 自分で登録したテンプレ
+let tprMirrorOn = false;     // 置くたびに1/2で左右反転するか
+let tprActive = false;       // テンプレ練習中か
+let tprCur = null;           // いま練習しているテンプレ（終了後も「再開」のために覚えておく）
+let tprRandom = false;       // ランダム出題で始めたか（「次へ」を出す）
+let tprWins = 0;             // 成功した回数
+let tprMirrored = false;     // いまの盤面は反転して置いたか
+let tprShowFinal = false;    // 完成形を重ねて見せているか
+let tprPopTimer = null;
+
+function tprRowsOk(a) {
+  const re = new RegExp('^[.IJLOSZTG]{' + COLS + '}$');
+  return Array.isArray(a) && a.length >= 1 && a.length <= TROW && a.every(s => typeof s === 'string' && re.test(s));
+}
+// 外から来たデータ（保存したもの・コード）を、使える形に整える。使えなければ null
+function tprClean(o) {
+  if (!o || typeof o !== 'object') return null;
+  if (!tprRowsOk(o.b) || !o.b.some(s => /[^.]/.test(s))) return null;
+  const t = { n: (typeof o.n === 'string' ? o.n.trim().slice(0, 30) : '') || '?', b: o.b.slice() };
+  if (o.f !== undefined && o.f !== null) {
+    if (!tprRowsOk(o.f)) return null;
+    t.f = o.f.slice();
+  }
+  return t;
+}
+function loadTpr() {
+  let raw = null, mir = null;
+  try { raw = localStorage.getItem(TPR_KEY); mir = localStorage.getItem(TPR_MIRROR_KEY); } catch(e) {}
+  tprUser = [];
+  if (raw) {
+    try {
+      const v = JSON.parse(raw);
+      if (Array.isArray(v)) for (const x of v) {
+        const t = tprClean(x);
+        if (t) { t.id = (typeof x.id === 'string' && x.id) ? x.id : tprNewId(); tprUser.push(t); }
+      }
+    } catch(e) {}
+  }
+  tprMirrorOn = mir === '1';
+  const cb = document.getElementById('tprMirror');
+  if (cb) cb.checked = tprMirrorOn;
+}
+function saveTpr() {
+  try { localStorage.setItem(TPR_KEY, JSON.stringify(tprUser.map(t => {
+    const o = { id:t.id, n:t.n, b:t.b }; if (t.f) o.f = t.f; return o; }))); } catch(e) {}
+}
+function tprNewId() { return 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+function setTprMirror(on) {
+  tprMirrorOn = !!on;
+  try { localStorage.setItem(TPR_MIRROR_KEY, tprMirrorOn ? '1' : '0'); } catch(e) {}
+}
+
+// --- コード（TPL1: + JSON の base64。日本語の名前も通せるよう UTF-8 を経由する）---
+function tprB64(s) {
+  let t = '';
+  new TextEncoder().encode(s).forEach(b => { t += String.fromCharCode(b); });
+  return btoa(t);
+}
+function tprUnB64(b) {
+  return new TextDecoder().decode(Uint8Array.from(atob(b), ch => ch.charCodeAt(0)));
+}
+function tprEncode(t) {
+  const o = { n:t.n, b:t.b }; if (t.f) o.f = t.f;
+  return 'TPL1:' + tprB64(JSON.stringify(o));
+}
+function tprDecode(code) {
+  try {
+    const s = String(code || '').replace(/\s+/g, '');
+    if (s.indexOf('TPL1:') !== 0) return null;
+    return tprClean(JSON.parse(tprUnB64(s.slice(5))));
+  } catch(e) { return null; }
+}
+
+// --- 盤面 ⇔ 行の文字列 ---
+// いまの盤面を、ブロックのある一番上の段から下まで「上から下」の文字列にする。空なら null
+function tprBoardRows() {
+  let top = TROW;
+  for (let r = 0; r < TROW; r++) if (board[r].some(c => c)) { top = r; break; }
+  if (top === TROW) return null;
+  const rows = [];
+  for (let r = top; r < TROW; r++)
+    rows.push(board[r].map(c => {
+      if (!c) return '.';
+      if (c === GARBAGE_COLOR) return 'G';
+      const t = COLOR_TO_TYPE[c];
+      return (t && 'IJLOSZT'.indexOf(t) >= 0) ? t : 'G';
+    }).join(''));
+  return rows;
+}
+function tprMirrorRow(s) {
+  return s.split('').reverse().map(ch => TPR_MIRROR_MAP[ch] || ch).join('');
+}
+function tprCellColor(ch) { return ch === 'G' ? GARBAGE_COLOR : pieceColor(ch); }
+// 行の文字列を、盤面の一番下に合わせて置く
+function tprPlace(rows, mirror) {
+  const n = rows.length;
+  for (let i = 0; i < n; i++) {
+    const r = TROW - n + i;
+    if (r < 0) continue;
+    const s = mirror ? tprMirrorRow(rows[i]) : rows[i];
+    for (let c = 0; c < COLS; c++) board[r][c] = s[c] === '.' ? null : tprCellColor(s[c]);
+  }
+}
+
+// --- 一覧の窓 ---
+function openTpr() {
+  closeDigPanel();
+  renderTpr();
+  tprSay('');
+  document.getElementById('tprOverlay').classList.add('open');
+}
+function closeTpr() { document.getElementById('tprOverlay').classList.remove('open'); }
+function tprSay(text, color) {
+  const el = document.getElementById('tprMsg');
+  if (!el) return;
+  el.textContent = text ? T(text) : '';
+  el.style.color = color || '#9ca3af';
+  el.style.display = text ? '' : 'none';
+}
+function tprMakeBtn(label, cls, fn) {
+  const b = document.createElement('button');
+  b.className = 'tpr-btn' + (cls ? ' ' + cls : '');
+  b.textContent = label;
+  b.addEventListener('click', () => { fn(); b.blur(); });
+  return b;
+}
+function renderTpr() {
+  const fill = (box, list, mine) => {
+    box.innerHTML = '';
+    list.forEach(t => {
+      const row = document.createElement('div');
+      row.className = 'tpr-row';
+      const nm = document.createElement('div');
+      nm.className = 'tpr-name';
+      nm.textContent = t.n;
+      if (t.f) { const s = document.createElement('small'); s.textContent = '完成形あり'; nm.appendChild(s); }
+      const bt = document.createElement('div');
+      bt.className = 'tpr-btns';
+      bt.appendChild(tprMakeBtn('練習', 'go', () => tprStart(t, false)));
+      if (mine) {
+        bt.appendChild(tprMakeBtn('完成形にする', '', () => tprSetFinal(t.id)));
+        bt.appendChild(tprMakeBtn('コード', '', () => tprCopyCode(t.id)));
+        bt.appendChild(tprMakeBtn('削除', 'del', () => tprDelete(t.id)));
+      }
+      row.appendChild(nm); row.appendChild(bt);
+      box.appendChild(row);
+    });
+  };
+  const sec = document.getElementById('tprBuiltinSec');
+  if (sec) sec.style.display = TPL_BUILTIN.length ? '' : 'none';   // 公式テンプレが無いうちは欄ごと隠す
+  fill(document.getElementById('tprBuiltin'), TPL_BUILTIN, false);
+  const mineBox = document.getElementById('tprMine');
+  fill(mineBox, tprUser, true);
+  if (!tprUser.length) {
+    const e = document.createElement('div');
+    e.className = 'tpr-empty';
+    e.textContent = 'まだありません。地形を作って「いまの地形を登録」を押してください';
+    mineBox.appendChild(e);
+  }
+}
+function tprRegister() {
+  if (dekaMode) { alert(T('デカミノ中は登録できません')); return; }
+  const rows = tprBoardRows();
+  if (!rows) { alert(T('盤面が空です。地形を作ってから押してください')); return; }
+  const def = T('テンプレ') + (tprUser.length + 1);
+  const name = prompt(T('テンプレの名前を入れてください'), def);
+  if (name === null) return;
+  const t = { id: tprNewId(), n: name.trim().slice(0, 30) || def, b: rows };
+  tprUser.push(t);
+  saveTpr(); renderTpr();
+  tprSay(TF('「{0}」を登録しました', t.n), '#4ade80');
+}
+function tprSetFinal(id) {
+  const t = tprUser.find(x => x.id === id);
+  if (!t) return;
+  if (dekaMode) { alert(T('デカミノ中は登録できません')); return; }
+  const rows = tprBoardRows();
+  if (!rows) { alert(T('盤面が空です。地形を作ってから押してください')); return; }
+  t.f = rows;
+  saveTpr(); renderTpr();
+  tprSay(TF('「{0}」の完成形を登録しました', t.n), '#4ade80');
+}
+function tprCopyCode(id) {
+  const t = tprUser.find(x => x.id === id);
+  if (!t) return;
+  const code = tprEncode(t);
+  const manual = () => { prompt(T('コードをコピーして共有してください'), code); };
+  try {
+    navigator.clipboard.writeText(code).then(
+      () => tprSay('コードをコピーしました', '#4ade80'), manual);
+  } catch(e) { manual(); }
+}
+function tprAddFromCode() {
+  const code = prompt(T('コードを貼り付けてください'), '');
+  if (code === null) return;
+  const t = tprDecode(code);
+  if (!t) { alert(T('コードの形式が正しくありません')); return; }
+  t.id = tprNewId();
+  tprUser.push(t);
+  saveTpr(); renderTpr();
+  tprSay(TF('「{0}」を追加しました', t.n), '#4ade80');
+}
+function tprDelete(id) {
+  const i = tprUser.findIndex(x => x.id === id);
+  if (i < 0) return;
+  if (!confirm(TF('「{0}」を削除しますか？', tprUser[i].n))) return;
+  const name = tprUser[i].n;
+  tprUser.splice(i, 1);
+  saveTpr(); renderTpr();
+  tprSay(TF('「{0}」を削除しました', name), '#9ca3af');
+}
+
+// --- 練習 ---
+function tprPool() { return TPL_BUILTIN.concat(tprUser); }
+function tprStart(t, random, keepWins) {
+  if (!t) return;
+  closeTpr();
+  tprLeaveModes();   // ほかのモードを抜ける
+  firstBagTypes = null;   // ツモは通常の7種1巡
+  startGame();       // 盤面もホールドもツモも最初から（テンプレ練習の印もここで一度下がる）
+  const mir = tprMirrorOn && Math.random() < 0.5;
+  tprPlace(t.b, mir);
+  tprActive = true; tprCur = t; tprRandom = !!random; tprMirrored = mir; tprShowFinal = false;
+  if (!keepWins) tprWins = 0;
+  tprHud();          // 表示を先に出す（盤面の描き直しの最中に、画面の組み直しが起きないように）
+  resetQueueOnly();  // 置いた地形に合わせてツモを引き直す（埋まるときは置ける高さへ逃がす）
+  draw();
+}
+function tprRandomPick(prev) {
+  const pool = tprPool();
+  if (!pool.length) { alert(T('テンプレがありません。地形を作って登録してください')); return; }
+  const others = pool.filter(t => t !== prev);
+  const list = others.length ? others : pool;
+  tprStart(list[Math.floor(Math.random() * list.length)], true);
+}
+function tprAgain() { if (tprCur) tprStart(tprCur, tprRandom, true); }   // 同じテンプレを置き直す（反転は引き直し）
+function tprResume() { tprAgain(); }                                      // ゲームオーバー画面の「テンプレを再開」
+function tprNext() { tprRandomPick(tprCur); }
+function tprToggleFinal() {
+  if (!tprActive || !tprCur || !tprCur.f) return;
+  tprShowFinal = !tprShowFinal;
+  tprHud(); draw();
+}
+// 終わらせる。盤面はそのまま残り、ふつうの練習として続けられる
+function tprEnd() {
+  if (!tprActive) return;
+  tprActive = false; tprShowFinal = false;
+  tprHud(); draw();
+}
+function tprSuccess() {
+  tprWins++;
+  tprHud();
+  const el = document.getElementById('tprField');
+  if (!el) return;
+  el.textContent = T('成功！');
+  el.style.opacity = '1';
+  if (tprPopTimer) clearTimeout(tprPopTimer);
+  tprPopTimer = setTimeout(() => { el.style.opacity = '0'; }, 1200);
+}
+// 盤面の下の表示。中身が変わったときだけ書き換える
+function tprHud() {
+  const bar = document.getElementById('tprBar');
+  if (!bar) return;
+  const put = (id, v) => { const el = document.getElementById(id); if (el && el.textContent !== v) el.textContent = v; };
+  const show = (id, on, disp) => { const el = document.getElementById(id); if (el && el.style.display !== (on ? (disp || '') : 'none')) el.style.display = on ? (disp || '') : 'none'; };
+  const want = tprActive ? 'flex' : 'none';
+  const was = bar.style.display;
+  if (tprActive && tprCur) {
+    put('tprName', TF('テンプレ: {0}', tprCur.n + (tprMirrored ? ' ⇄' : '')));
+    put('tprWins', TF('成功 {0}回', tprWins));
+    show('tprNextBtn', tprRandom);
+    show('tprFinalBtn', !!tprCur.f);
+    const fb = document.getElementById('tprFinalBtn');
+    if (fb) fb.classList.toggle('on', tprShowFinal);
+  }
+  if (was !== want) { bar.style.display = want; tprRelayout(); }
+}
+// 完成形を、盤面に半透明で重ねる（drawBoard の最後から呼ぶ）
+function tprDrawFinal() {
+  if (tprActive) tprHud();   // 言語を切り替えたときも表示が追いつくように
+  if (!tprActive || !tprShowFinal || !tprCur || !tprCur.f) return;
+  const rows = tprCur.f, n = rows.length;
+  for (let i = 0; i < n; i++) {
+    const r = TROW - n + i;
+    if (r < BUF) continue;   // 見えない段は描かない
+    const s = tprMirrored ? tprMirrorRow(rows[i]) : rows[i];
+    for (let c = 0; c < COLS; c++)
+      if (s[c] !== '.') drawBlock(boardCtx, c, r - BUF, tprCellColor(s[c]), 0.55);
+  }
+}
+
+// ほかのモードを抜ける（この版のやり方）
+function tprLeaveModes() {
+  closeDigPanel();
+  if (puzzleMode) stopPuzzle();
+  if (renMode)    toggleRenMode();
+  if (dekaMode)   toggleDekaMode();
+  if (digMode)    toggleDigMode();
+}
+// 盤面の下の表示が出入りしたら、盤面の大きさを取り直す（ページはスクロールしないので、はみ出させない）
+function tprBarH() {
+  const b = document.getElementById('tprBar');
+  return (b && b.style.display === 'flex') ? b.offsetHeight + 4 : 0;
+}
+function tprRelayout() { initLayout(); applyCtrlPos(); if (board) draw(); }
+
 // ===== オーバーレイ =====
 function showOverlay(title,btn){
   // TD中空け対策の最中に力尽きたときだけ、同じ設定でやり直せるボタンを足す
   { const again=document.getElementById('tdAgainBtn'); if(again) again.style.display = tdActive ? '' : 'none'; }
+  { const ta=document.getElementById('tprAgainBtn'); if(ta) ta.style.display = tprActive ? '' : 'none'; }
   { const res=document.getElementById('tdResult');
     if(res){
       res.style.display = tdActive ? '' : 'none';
@@ -8329,7 +8781,7 @@ function showOverlay(title,btn){
     } }
   document.querySelector('#overlay h1').textContent=title;
   // TD対策のときは「再開」と区別できるよう、こちらを通常プレイの入口だと分かる名前にする
-  document.getElementById('startBtn').textContent = tdActive ? '通常ゲーム開始' : btn;
+  document.getElementById('startBtn').textContent = (tdActive || tprActive) ? '通常ゲーム開始' : btn;
   document.getElementById('overlay').style.display='flex';
 }
 
@@ -8337,9 +8789,11 @@ function showOverlay(title,btn){
 function startGame(){
   if(puzzleMode){ retryPuzzle(); return; }   // パズル中のリセットは、同じ問題を出し直す
   clearPcResult();
+  tprEnd();   // テンプレ練習も終わらせる（テンプレから始めるときは、始めたあとで印を立て直す）
   tdRun = null; tdQueue = []; tdActive = false; tdFinishing = false;
   if(tdReadyTimer){ clearTimeout(tdReadyTimer); tdReadyTimer = null; tdMsgHide(); }
   { const again=document.getElementById('tdAgainBtn'); if(again) again.style.display='none'; }
+  { const ta=document.getElementById('tprAgainBtn'); if(ta) ta.style.display='none'; }
   document.getElementById('overlay').style.display='none';
   cancelAnimationFrame(rafId);
   board=Array.from({length:TROW},()=>new Array(COLS).fill(null));
@@ -8741,7 +9195,7 @@ function initLayout(){
     });
     const optsH = optsInFlow ? Math.round((tablet ? 70 : 60) * r) : 0;
     // 中央に積むものが減るぶん、横持ちでは隙間も少なくて済む
-    return (tablet ? 32 : 22) + ctrlH + optsH + (landscape ? 4 + 8 : 4*4 + 8);
+    return (tablet ? 32 : 22) + ctrlH + optsH + tprBarH() + (landscape ? 4 + 8 : 4*4 + 8);   // テンプレ練習の表示が出ているあいだは、そのぶんも見込む
   }
   const maxBS = Math.min(Math.floor(availW/COLS), CELL_MAX);
   const editing = document.getElementById('colorPaletteWrap').style.display === 'flex';
@@ -8828,6 +9282,7 @@ function initLayout(){
   }
   document.getElementById('opts').style.width=(landscape ? padW : bw)+'px';
   document.getElementById('digPreview').style.width=bw+'px';
+  document.getElementById('tprBar').style.width=bw+'px';
   document.getElementById('stats-bar').style.width=bw+'px';
   const palWrap=document.getElementById('colorPaletteWrap');
   palWrap.style.width=bw+'px';
@@ -9297,6 +9752,7 @@ const UI_ITEMS = [
   { id:'deka',        label:'デカミノ' },
   { id:'ren',         label:'REN' },
   { id:'dig',         label:'せりあがり' },
+  { id:'tpl',         label:'テンプレ練習' },
   { id:'shot',        label:'カンペ画像' },
   { id:'reset',       label:'リセット' },
   { id:'resetTerrain',label:'地形のみリセット' },
@@ -9395,7 +9851,7 @@ function switchAboutTab(name){
   }
 }
 function closeAbout(){ document.getElementById('aboutOverlay').classList.remove('open'); }
-const APP_VERSION = '2.17.1';
+const APP_VERSION = '2.18.0';
 (function showVersion(){
   const el = document.getElementById('verLabel');
   if(!el) return;
@@ -9609,6 +10065,7 @@ initKeyConfig();
 loadGamepadConfig();
 loadSkin();
 loadTd();         // TD中空け対策の設定を復元する
+loadTpr();        // テンプレ練習のマイテンプレを復元する
 loadDigMulti();   // ライン設定（複数段せりあがり）を復元する
 loadTplUser();    // 自分で登録したテンプレートを復元する
 loadOptions();
