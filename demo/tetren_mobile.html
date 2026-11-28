@@ -791,6 +791,7 @@ const I18N_EN = {
 "HOLDボタンを押したまま次のミノが出ると、出た瞬間にホールドします。先行回転と同時に押せば、入れ替わったミノが回った状態で出ます。押しっぱなしの間はミノごとに効くので、置くたびに入れ替わります": "Hold the HOLD button as the next piece appears and it is held at once. Press it together with a rotate button and the swapped-in piece spawns rotated. While the button stays down it applies to every piece, so each lock swaps again.",
 "HOLD・NEXT の枠をミノの大きさに合わせた": "Sized the HOLD and NEXT panels to fit the pieces.",
 "HOLD（ミノを預ける・取り出す）": "Hold (store a piece, or take it back)",
+"ILSZパフェ積み": "ILSZ PC opener",
 "Iミノをホールドに持った、4手で埋める形にします": "You hold an I and four pieces fill the gap",
 "Iミノを最初からHOLDに入れる": "Start with the I piece in Hold",
 "Jミノを最初からHOLDに入れる": "Start with the J piece in Hold",
@@ -800,6 +801,8 @@ const I18N_EN = {
 "Lスティック 左": "L-stick left",
 "Lスティック押込": "L-stick press",
 "Lミノを最初からHOLDに入れる": "Start with the L piece in Hold",
+"L・S・Z・Iを積み終えた形から始めます": "Starts from the shape with L, S, Z and I placed",
+"L・S・Z・Iを積み終えた形から始めます。7個のミノ（ホールド可）のうち6手でパフェにします": "Starts from the shape with L, S, Z and I placed. Make a Perfect Clear in 6 of the 7 pieces (hold allowed).",
 "NEXT … 次に来るミノ。2回タップで変えられます": "NEXT — the pieces coming up. Tap one twice to change it.",
 "NEXT … 次に来るミノ。ダブルクリックで変えられます": "NEXT — the pieces coming up. Double-click one to change it.",
 "NEXT のミノ同士の間隔に余裕を持たせた": "Gave the pieces in NEXT a little more space between them.",
@@ -943,7 +946,7 @@ const I18N_EN = {
 "「⇄ 反転」 を追加。いまの地形を左右反転する": "Added ⇄ Mirror, which flips the current board left to right.",
 "「❓ 使い方」ボタンを ⚙ 設定 の下へ移し、色もほかのボタンと同じにそろえた（PC版・スマホ版とも）": "The ❓ How to use button moved below ⚙ Settings, and it now has the same colour as the other buttons (both the desktop and mobile builds).",
 "「❓ 使い方」ボタンを追加（PC版は ⚙ 設定 の上、スマホ版は左の列の ⚙ 設定 の上）。「はじめに」「画面の見かた」「やりたいこと別」の3つのタブで、ミノの動かし方・地形の作り方・やり直し方、どの枠に何があるか、やりたいことから使うボタンを引く表を出す。使わない人は設定の「表示」で隠せる": "Added a ❓ How to use button (above ⚙ Settings on desktop, and above ⚙ Settings in the left column on mobile). Its three tabs — Start here, Screen guide and What do you want to do? — cover how to move a piece, build a board and start over, what sits in each panel, and a table that takes you from what you want to practise to the button for it. It can be hidden under Display in the settings.",
-"「あり」はIミノをホールドに持った形から始めます（右の壁が1列少なく、4手で埋めます）。「ランダム」なら問題ごとに決めます": "With it on you start holding an I, so the right wall is one column shorter and four pieces are needed. Random decides for each problem.",
+"「あり」はIミノをホールドに持った形から始めます（右の壁が1列少なく、4手で埋めます）。「ランダム」なら問題ごとに決めます。ILSZパフェ積みでは使いません": "With it on you start holding an I, so the right wall is one column shorter and four pieces are needed. Random decides for each problem. Not used by the ILSZ PC opener.",
 "「このサイトについて」 を追加（PC版・スマホ版・入口ページ）": "Added About this site (desktop, mobile and the entry page).",
 "「このサイトについて」に バージョン履歴 を追加。各版の変更点を一覧で見られる": "Added a version history to About this site, listing what changed in each release.",
 "「このサイトについて」のリンクが2行に折り返していたのを1行に収めた": "The About this site link wrapped onto two lines; it now fits on one.",
@@ -1234,9 +1237,10 @@ const I18N_EN = {
 "パフェの手順ウィンドウの表示を 「火力・SD・消去」の順に変更（これまでは火力・消去・SD）": "The PC steps window now shows attack, SD and clears in that order (it used to be attack, clears, SD).",
 "パフェパズル": "PC puzzle",
 "パフェパズル … パフェができる問題を自動で作り、出されたミノだけで解きます": "PC puzzle — builds a board that can be cleared completely, to be solved with the pieces you are given.",
-"パフェパズル。パフェができる問題を自動で作ります。やさしい（2〜4段・3手）／ふつう（4段・4手）／むずかしい（4段・6手）／開幕パフェ積み（1巡目を積み終えた形）から選べ、できなければ「答えを見る」で手順が出ます": "PC puzzle. It builds a board that can be cleared completely — Easy (2–4 rows, 3 pieces), Normal (4 rows, 4 pieces), Hard (4 rows, 6 pieces) or Opening stack (the shape left after the first bag). If you get stuck, Show the answer lays out the solution.",
+"パフェパズル。パフェができる問題を自動で作ります。やさしい（2〜4段・3手）／ふつう（4段・4手）／むずかしい（4段・6手）／開幕パフェ積み（1巡目を積み終えた形）／ILSZパフェ積み（L・S・Z・Iを積んだ形）から選べ、できなければ「答えを見る」で手順が出ます": "PC puzzle. It builds a board that can be cleared completely — Easy (2–4 rows, 3 pieces), Normal (4 rows, 4 pieces), Hard (4 rows, 6 pieces), Opening stack (the shape left after the first bag) or ILSZ PC opener (the shape with L, S, Z and I placed). If you get stuck, Show the answer lays out the solution.",
 "パフェパズルで「空になりませんでした」となったあとも、1手戻せるようにした。戻すとその時点から打ち直せる。あわせて、残り手数の表示がミノを置くたびに減るようにした（これまでは出題時のまま変わらなかった）": "In PC puzzle you can now undo after \"The board did not come out empty\" and carry on from there. The count of pieces left also goes down as you place them (it used to stay at the starting number).",
 "パフェパズルで次の問題が出るまでを 0.9秒 → 0.8秒 に縮めた。「クリア！」の文字は1.2秒のままなので、次の問題が出たあと少しだけ重なって消える": "PC puzzle moves on to the next problem after 0.8s instead of 0.9s. \"Solved!\" still stays for 1.2s, so it lingers briefly over the new problem.",
+"パフェパズルに「ILSZパフェ積み」を追加。左にL・S・Z、右端に縦のIを置いた形（空き24マス）から始め、6手でパフェを作る。配られるのは、1巡目の残りのT・O・Jを順番ランダムに並べたものと、続く巡のミノ4個の計7個で、ホールドも使える": "Added ILSZ PC opener to PC puzzle. It starts from a shape with L, S and Z on the left and a vertical I on the right edge (24 empty cells), and you make a Perfect Clear in 6 pieces. You are dealt seven pieces: the T, O and J left from the first bag in random order, then the first four of the next bag. Hold is allowed.",
 "パフェパズルに「開幕パフェ積み」を追加。1巡目を積み終えた形を固定の地形として出し、残りをパフェで消してもらう。設定の「パフェ探索」にパフェパズルの項目を作り、開いたときの難しさ・開幕パフェ積みの左右反転（しない／する／ランダム）・Iミノホールド（なし／あり／ランダム。ありのときは右の壁が1列少なく4手で埋める形）を選べるようにした": "Added Opening stack to PC puzzle: the board starts in the shape left after the first bag and you clear it with a Perfect Clear. The PC finder settings now hold the PC puzzle options — which difficulty is selected on opening, whether the opening stack is mirrored (off / on / random) and whether you start holding an I (off / on / random; with it on the right wall is one column shorter and four pieces are needed).",
 "パフェパズルの「もう一度」を「前の問題」に替えて、前の問題・次の問題で行き来できるようにした（出した問題を30問ぶん控えておく。同じ問題のやり直しはリセットボタンで）。「答えを見る」を少し赤みがかった色にした。「クリア！」の文字は盤面の上に出すようにして、パフェパズルの下にできていた隙間も埋めた": "In PC puzzle, Again has been replaced by Previous, so you can move back and forth between problems (the last 30 are kept; use Reset to restart the current one). Show the answer is now a slightly red button, \"Solved!\" appears over the board instead of in the panel, and the gap under the PC puzzle button is gone.",
 "パフェパズルの「やさしい」を2〜4段から選んで出すようにした（これまでは2段だけ）。4段のときは両サイドが埋まり、細い縦の空きを2手で埋める形になる。あわせて問題の作り方を「先に穴のほうを決める」方式に変え、見つかった手順の並びでミノを配るようにした（HOLDを使わなくても解ける順番で出る）": "PC puzzle: Easy now comes in 2, 3 or 4 rows instead of always 2. A four-row problem fills both sides and leaves a narrow gap to be filled with two pieces. Problems are now built by carving the holes first, and the pieces are dealt in the order of the solution that was found, so they can be solved without using hold.",
@@ -1421,6 +1425,7 @@ const I18N_EN = {
 "先行回転（IRS）": "Initial rotation (IRS)",
 "全体　{0}（1手目は{1}ミノ）": "Overview - {0} (first is {1})",
 "全部は抜けません。6個までにしてください。": "You cannot remove them all. Up to 6, please.",
+"出す前に、その7個で本当にパフェが作れることを探索で確かめている（作れない並びは引き直す）。「答えを見る」で手順が出る。左右反転は設定に従い、反転すると残りはT・O・Lになる（Iミノホールドの設定は使わない）": "Before a problem is shown, a search checks that those seven pieces really can make a Perfect Clear (otherwise the order is redrawn). Show the answer lays out the solution. Mirroring follows the setting, and when mirrored the leftovers are T, O and L (the I-in-hold setting is not used).",
 "出す前に、手順どおりに置けば必ず解けることを確かめている。詰まったら「答えを見る」で手順が出る。問題は遊んでいるあいだに裏で先に作るので、「次の問題」はすぐ出る（PC版・スマホ版とも）": "Every problem is checked to be solvable before it is shown, and Show the answer lays out the solution. Problems are built in the background while you play, so Next problem comes up right away (desktop and mobile).",
 "出現位置がふさがっているときに、1段上（21段目）に出すようにした。真ん中の20段目が埋まっていても、ぷよテトと同じようにその上にミノが出るので、すぐにゲームオーバーにならない（PC版・スマホ版とも）": "When the spawn position is blocked, the piece now appears one row higher (row 21). With the middle of row 20 filled the piece still comes out above it, just as in Puyo Puyo Tetris, instead of ending the game at once (both the desktop and mobile builds).",
 "初期値に戻す": "Reset to default",
@@ -1832,7 +1837,7 @@ const I18N_EN = {
 "配置編集スイッチを 「ボタン操作」の外（常に見える位置） へ移した": "Moved the Edit layout switch outside the on-screen buttons, where it is always visible.",
 "重力の何倍で落ちるか。41は∞で、押した瞬間に最下段まで落ちます。落下設定が0Gのときは1G相当を下敷きにします。": "How many times gravity the piece falls. 41 is infinite: it drops to the bottom the moment you press. When gravity is 0G, 1G is used as the base.",
 "閉じる": "Close",
-"開いたときに選ばれている難しさ。やさしい＝2〜4段を3手／ふつう＝4段を4手／むずかしい＝4段を6手／開幕パフェ積み＝1巡目を積み終えた形から": "Which difficulty is selected when you open PC puzzle. Easy = 2–4 rows in 3 pieces, Normal = 4 rows in 4, Hard = 4 rows in 6, Opening stack = the shape left after the first bag.",
+"開いたときに選ばれている難しさ。やさしい＝2〜4段を3手／ふつう＝4段を4手／むずかしい＝4段を6手／開幕パフェ積み＝1巡目を積み終えた形から／ILSZパフェ積み＝L・S・Z・Iを積んだ形から6手": "Which difficulty is selected when you open PC puzzle. Easy = 2–4 rows in 3 pieces, Normal = 4 rows in 4, Hard = 4 rows in 6, Opening stack = the shape left after the first bag, ILSZ PC opener = the shape with L, S, Z and I placed, in 6 pieces.",
 "開いた直後の落下設定を、自由落下を止めた状態（⏸）から始めるようにした。落下設定の値はそのままで、▶ を押せばこれまでどおり落ちる（PC版・スマホ版とも）": "The page now opens with free fall paused (⏸). The gravity value is unchanged, and ▶ starts the pieces falling as before (desktop and mobile).",
 "開始": "Start",
 "開幕の形を覚えたい": "Learn an opening",
@@ -1843,7 +1848,7 @@ const I18N_EN = {
 "開幕パフェ積みのIミノホールド": "I piece in hold (opening stack)",
 "開幕パフェ積みの地形を、1巡目を積み終えた形に戻した（2.13.3で毎回ちがう形にしたが、ここは固定でよいとのこと）。そのかわり、埋め方と手順は集めきってから均等に選ぶようにして、配られるミノと解き筋が偏らないようにした": "The opening stack is a fixed shape again (2.13.3 built a new one for every problem, but it should stay fixed). Instead, every way of filling it and every order of playing it is collected first and then picked evenly, so the pieces you are dealt and the way you solve it vary.",
 "開幕パフェ積みの地形を、毎回ちがう積み方で作るようにした。これまでは1つの形（と左右反転）だけだったので、似た問題ばかり出ていた。「地形が1巡目の7種のミノちょうどで組める」「残りが配るミノで重力どおりに置けてパフェになる」の2つを満たす形だけを出すので、積み方が変わっても必ず解ける（Iミノホールドのときは、Iを除く6種で組める形から作る）": "The opening stack is now built fresh for every problem. It used to be one fixed shape (plus its mirror), so the problems all looked alike. Only shapes that satisfy both rules are used — the stack must be buildable from exactly the seven pieces of the first bag, and what is left must be placeable with gravity for a Perfect Clear — so however the stack changes, it can always be solved. With an I in hold the stack is built from the other six pieces.",
-"開幕パフェ積みの左右反転": "Mirror the opening stack",
+"開幕パフェ積み・ILSZの左右反転": "Mirror the opening stack / ILSZ",
 "開幕時に組める確率": "Chance of building it from the start",
 "間隔 ‹ ›": "Interval ‹ ›",
 "隠しても設定はここからいつでも戻せます。": "Even when hidden, you can bring them back from here.",
@@ -2794,7 +2799,7 @@ if (document.readyState === 'loading') {
         <tr><th>パーフェクトクリアの練習</th>
             <td>パフェ探索。組めるときは「手順を見る」で置き方が出ます</td></tr>
         <tr><th>パフェの手順を自分で考えたい</th>
-            <td>パフェパズル。パフェができる問題を自動で作ります。やさしい（2〜4段・3手）／ふつう（4段・4手）／むずかしい（4段・6手）／開幕パフェ積み（1巡目を積み終えた形）から選べ、できなければ「答えを見る」で手順が出ます</td></tr>
+            <td>パフェパズル。パフェができる問題を自動で作ります。やさしい（2〜4段・3手）／ふつう（4段・4手）／むずかしい（4段・6手）／開幕パフェ積み（1巡目を積み終えた形）／ILSZパフェ積み（L・S・Z・Iを積んだ形）から選べ、できなければ「答えを見る」で手順が出ます</td></tr>
         <tr><th>ドネイトを練習したい</th>
             <td>ドネイトパズル。くぼみをミノでふさいで屋根にし、Tスピンダブルを打つ問題を自動で作ります。できなければ「答えを見る」で手順が出ます</td></tr>
         <tr><th>相手の攻撃を受ける練習</th>
@@ -2834,6 +2839,7 @@ if (document.readyState === 'loading') {
     </div>
     <div class="cfg-pane" id="aboutPaneLog">
     <div class="ver-log">
+<div class="vl-item"><div class="vl-head"><span class="vl-no">v2.19.0 / 2.18.0</span><span class="vl-date">2026-11-28</span></div><ul><li>パフェパズルに「ILSZパフェ積み」を追加。左にL・S・Z、右端に縦のIを置いた形（空き24マス）から始め、6手でパフェを作る。配られるのは、1巡目の残りのT・O・Jを順番ランダムに並べたものと、続く巡のミノ4個の計7個で、ホールドも使える</li><li>出す前に、その7個で本当にパフェが作れることを探索で確かめている（作れない並びは引き直す）。「答えを見る」で手順が出る。左右反転は設定に従い、反転すると残りはT・O・Lになる（Iミノホールドの設定は使わない）</li></ul></div>
 <div class="vl-item"><div class="vl-head"><span class="vl-no">v2.18.0 / 2.17.0</span><span class="vl-date">2026-11-28</span></div><ul><li>「ドネイトパズル」を追加。くぼみをミノでふさいで屋根にし、Tスピンダブルを打つ問題を自動で出す。打ったあと、ふさいだ穴がまた開くのがドネイト。難しさは準備のミノの数で、やさしい2個／ふつう3個／むずかしい4個から選べる</li><li>出す前に、手順どおりに置けば必ず解けることを確かめている。詰まったら「答えを見る」で手順が出る。問題は遊んでいるあいだに裏で先に作るので、「次の問題」はすぐ出る（PC版・スマホ版とも）</li></ul></div>
 <div class="vl-item vl-patch"><div class="vl-head"><span class="vl-no">v2.17.1 / 2.16.1</span><span class="vl-date">2026-11-16</span></div><ul><li>スマホ版のせりあがりで、2段以上まとめて上がるときの穴継続率をPC版と同じにした。「複数段にする」がOFFでも、ライン設定の「複数段のときの穴継続率」を使う</li></ul></div>
 <div class="vl-item"><div class="vl-head"><span class="vl-no">v2.17.0 / 2.16.0</span><span class="vl-date">2026-11-16</span></div><ul><li>スマホ版のせりあがりに「ライン設定」を追加。PC版と同じもので、1回のせりあがりで何段上げるかを段数ごとの割合で決められる。複数段のときの穴継続率も別に決められる。設定はPC版と共通</li><li>せりあがりの予告「次 ○段」が、英語表示で2段以上のとき日本語のまま出ていたのを修正</li></ul></div>
@@ -3411,17 +3417,17 @@ if (document.readyState === 'loading') {
       <div class="cfg-pane" id="cfgPanePuzzle">
         <div class="opt-row">
           <span class="opt-label">パフェパズルの難しさ
-            <span class="opt-note">開いたときに選ばれている難しさ。やさしい＝2〜4段を3手／ふつう＝4段を4手／むずかしい＝4段を6手／開幕パフェ積み＝1巡目を積み終えた形から</span></span>
+            <span class="opt-note">開いたときに選ばれている難しさ。やさしい＝2〜4段を3手／ふつう＝4段を4手／むずかしい＝4段を6手／開幕パフェ積み＝1巡目を積み終えた形から／ILSZパフェ積み＝L・S・Z・Iを積んだ形から6手</span></span>
           <span class="opt-step" id="optPuzzleLevelRow"></span>
         </div>
         <div class="opt-row">
-          <span class="opt-label">開幕パフェ積みの左右反転
+          <span class="opt-label">開幕パフェ積み・ILSZの左右反転
             <span class="opt-note">「する」で左右を入れ替えた形にします。「ランダム」なら問題ごとに決めます</span></span>
           <span class="opt-step" id="optPuzzleMirrorRow"></span>
         </div>
         <div class="opt-row">
           <span class="opt-label">開幕パフェ積みのIミノホールド
-            <span class="opt-note">「あり」はIミノをホールドに持った形から始めます（右の壁が1列少なく、4手で埋めます）。「ランダム」なら問題ごとに決めます</span></span>
+            <span class="opt-note">「あり」はIミノをホールドに持った形から始めます（右の壁が1列少なく、4手で埋めます）。「ランダム」なら問題ごとに決めます。ILSZパフェ積みでは使いません</span></span>
           <span class="opt-step" id="optPuzzleIHoldRow"></span>
         </div>
       </div>
@@ -4883,6 +4889,8 @@ const PUZZLE_LEVELS = [
   { id:'normal', name:'ふつう',     rows:[4],     give:4 },
   { id:'hard',   name:'むずかしい', rows:[4],     give:6 },
   { id:'opener', name:'開幕パフェ積み', opener:true },
+  { id:'ilsz',   name:'ILSZパフェ積み', opener:true, ilsz:true,
+    tip:'L・S・Z・Iを積み終えた形から始めます。7個のミノ（ホールド可）のうち6手でパフェにします', tipCfg:'L・S・Z・Iを積み終えた形から始めます' },
 ];
 
 // 開幕パフェ積み。1巡目を積み終えたときの形（# が地形、. が空き）。
@@ -5028,10 +5036,49 @@ function puzzleMakeOpener(){
   return null;
 }
 
+// ILSZパフェ積みの問題を作る。地形は決まっている（左にL・S・Z、右端に縦のI を置いた形）。
+// 配るのは「1巡目の残り（T・O・J を順番ランダム）」＋「2巡目の先頭4つ」の7個。ホールドは空で、
+// 7個でパフェが作れるか（6手）を探索で確かめ、作れない並びなら引き直す。
+// 左右反転のときは地形を逆にし、1巡目の残りは T・O・L になる
+const PUZZLE_ILSZ = [
+  '###......#',
+  '##.......#',
+  '####.....#',
+  '###......#',
+];
+let puzzleIlszStat = { made: 0, tried: 0, ms: 0 };   // 作った数・試した並びの数・かかった時間（調整用）
+function puzzleMakeIlsz() {
+  const mirror = puzzlePick(opts.puzzleMirror || 'random');
+  let 穴 = PUZZLE_ILSZ.map(line => line.split('').map(ch => ch === '.'));
+  if (mirror) 穴 = 穴.map(line => line.slice().reverse());
+  const rows = 穴.length;
+  const H = rows + PC_PAD, f = new Array(H).fill(0);
+  for (let r = 0; r < rows; r++) for (let c = 0; c < COLS; c++)
+    if (!穴[r][c]) f[H - rows + r] |= (1 << c);
+  const grid = 穴.map(line => line.map(v => v ? null : GARBAGE_COLOR));
+  const shuffle = a => {
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  };
+  const 残り = mirror ? ['T', 'O', 'L'] : ['T', 'O', 'J'];
+  const t0 = performance.now(), limit = t0 + 1500;
+  while (performance.now() < limit) {
+    puzzleIlszStat.tried++;
+    const give = shuffle(残り.slice()).concat(shuffle(ALL_TYPES.slice()).slice(0, 4));
+    const st = { nodes:0, aborted:false, found:[], cap:1, deadline: performance.now() + 250 };
+    pcCollect(f, give, 0, null, new Map(), new Map(), st, []);
+    if (!st.found.length) continue;   // この並びでは解けない。引き直す
+    puzzleIlszStat.made++; puzzleIlszStat.ms += performance.now() - t0;
+    return { rows, grid, give, hold: null };
+  }
+  return null;
+}
+
 // 問題を1つ作る。作れなければ null。
 // 穴の形を先に決めて、それをミノで埋められるかを調べる。
 // 埋められたなら、そのミノを配れば必ず解ける問題になる。
 function puzzleMake(lv){
+  if(lv.ilsz) return puzzleMakeIlsz();
   if(lv.opener) return puzzleMakeOpener();
   const limit=performance.now()+1500;   // 何度か作り直すので、全体の上限を決めておく
   // 段数は先に1つ選び、しばらくはそれで作る。毎回引き直すと、
@@ -5162,7 +5209,7 @@ function renderPuzzleLevels(){
     b.className='rand-num'+(lv.id===puzzleId?' sel':'')+(lv.opener?' wide':'');
     b.textContent=T(lv.name);
     b.title=lv.opener
-      ? '1巡目を積み終えた形から始めます。残りをきれいに消せばパフェです'
+      ? (lv.tip || '1巡目を積み終えた形から始めます。残りをきれいに消せばパフェです')
       : TF('{0}段・{1}手の問題を出します',puzzleRowsLabel(lv),lv.give);
     b.addEventListener('click',()=>setPuzzleLevel(lv.id));
     box.appendChild(b);
@@ -8406,7 +8453,7 @@ function renderPuzzleOptRow(boxId, key, items, after){
 function renderPuzzleOptRows(){
   renderPuzzleOptRow('optPuzzleLevelRow','puzzleLevel',
     PUZZLE_LEVELS.map(lv=>[lv.id, lv.name, lv.opener
-      ? '1巡目を積み終えた形から始めます'
+      ? (lv.tipCfg || '1巡目を積み終えた形から始めます')
       : TF('{0}段・{1}手の問題を出します',puzzleRowsLabel(lv),lv.give)]),
     ()=>{ puzzleId=opts.puzzleLevel; if(puzzleMode&&puzzleKind==='pc') nextPuzzle(); else renderPuzzleLevels(); });
   renderPuzzleOptRow('optPuzzleMirrorRow','puzzleMirror',
@@ -9862,7 +9909,7 @@ function switchAboutTab(name){
   }
 }
 function closeAbout(){ document.getElementById('aboutOverlay').classList.remove('open'); }
-const APP_VERSION = '2.18.0';
+const APP_VERSION = '2.19.0';
 (function showVersion(){
   const el = document.getElementById('verLabel');
   if(!el) return;
