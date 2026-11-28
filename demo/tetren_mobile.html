@@ -450,6 +450,7 @@ input:checked + .tgl::after { transform:translateX(8px); }
 #puzzleLevelRow, #donateLevelRow { display:flex; flex-wrap:wrap; gap:2px; margin-top:2px; }
 /* 難しさは縦に積む。横に3つ並べると、1文字ずつの縦書きになって読めない */
 #puzzleLevelRow .rand-num, #donateLevelRow .rand-num { flex:0 0 100%; min-width:0; padding:4px 0; font-size:9px; white-space:nowrap; }
+#donateLevelRow .donate-opt { white-space:normal; line-height:1.15; }   /* 「ライン消去なし」は細い列だと折り返す */
 #puzzleLevelRow .rand-num.wide { font-size:8px; letter-spacing:-0.6px; }
 #puzzlePanel, #donatePanel { width:0; min-width:100%; }   /* 列の幅を広げない */
 #puzzlePanel .side-btn, #donatePanel .side-btn { min-width:0; }
@@ -832,6 +833,7 @@ const I18N_EN = {
 "ONにすると、手順と同じ置き方をしたときだけ、自動で次の手順へ進みます。違う置き方をしたときはそのままです（‹ › で自分でも動かせます）": "When on, the steps advance automatically only when you place a piece as the step shows. If you place it differently, nothing moves (you can still step with ‹ ›).",
 "ONにすると、手順と同じ置き方をしたときだけ自動で次の手順へ進みます。違う置き方をしたときはそのままです": "When on, the steps advance automatically only when you place a piece as the step shows. If you place it differently, nothing moves.",
 "ONにすると、操作ボタンや枠をドラッグで動かせます。右下のつまみで大きさも変えられます": "When on, you can drag the on-screen buttons and panels. The handle at the bottom right resizes them",
+"ONにすると、準備のミノでラインを消さない問題だけを出します": "When on, only problems where the setup pieces clear no lines are given.",
 "ONにすると、盤面を指でなぞってミノを動かせます（スマホ版と同じ操作）。\n            左右にスライド＝移動、下へスライド＝ハードドロップ、上へスライド＝ホールド、\n            長押し＝ソフトドロップ、タップ＝回転（盤面の右半分で時計回り・左半分で反時計回り）。\n            地形編集がONのあいだは、これまでどおり指でブロックを置けます": "When on, you can move pieces by dragging on the board (the same controls as the mobile version). Swipe left or right to move, swipe down to hard drop, swipe up to hold, hold to soft drop, tap to rotate (clockwise on the right half of the board, counter-clockwise on the left). While Edit board is on, you can still place blocks with your finger as before.",
 "ONにすると、選んだミノを最初からHOLDに入れた状態で始めます。そのぶん1巡目からは抜けます": "When on, you start with the chosen piece already in Hold, and it is removed from the first bag",
 "ONにすると操作ボタンをドラッグで動かせます。盤面やNEXTの大きさもここで変えられます": "When on, you can drag the on-screen buttons. The board and NEXT sizes can be changed here too",
@@ -1002,7 +1004,7 @@ const I18N_EN = {
 "いまの落下設定だと毎秒": "At the current gravity, per second: ",
 "おじゃま": "Garbage",
 "おじゃまの明るさ条件を 120超 → 105超 に緩めた（グレーのおじゃまも拾える）": "Loosened the brightness test for garbage from above 120 to above 105, so grey garbage is picked up too.",
-"くぼみをミノでふさいで屋根にし、Tスピンダブルを打つ問題。打ったあと、ふさいだ穴がまた開くのがドネイト。難しさ（準備のミノの数）を選べ、「前の問題」「次の問題」「答えを見る」で進めます": "A problem where you cover a pit with a piece to make a roof, then score a T-spin double. After the clear, the pit you covered opens up again — that is the donation. Pick a difficulty (the number of setup pieces) and move on with Previous, Next problem and Show the answer.",
+"くぼみをミノでふさいで屋根にし、Tスピンダブルを打つ問題。打ったあと、ふさいだ穴がまた開くのがドネイト。難しさ（準備のミノの数）を選べ、「前の問題」「次の問題」「答えを見る」で進めます。「ライン消去なし」をONにすると、準備のミノでラインを消さない問題だけが出ます": "A problem where you cover a pit with a piece to make a roof, then score a T-spin double. After the clear, the pit you covered opens up again — that is the donation. Pick a difficulty (the number of setup pieces) and move on with Previous, Next problem and Show the answer. Turn on “No line clears” to get only problems where the setup pieces clear no lines.",
 "くぼみをミノでふさいで屋根にし、Tスピンダブルを打つ問題を自動で作ります。打ったあと、ふさいだ穴がまた開くのがドネイトです": "Builds a puzzle where you cover a pit with a piece to make a roof, then clear two lines with a T-spin. Afterwards the pit you covered opens up again — that is a donation.",
 "ここで決めたミノをそのまま入れます": "Uses the piece chosen here as it is",
 "ここに画像をドラッグ＆ドロップ": "Drag and drop an image here",
@@ -1213,6 +1215,7 @@ const I18N_EN = {
 "ドネイトを練習したい": "I want to practice donations",
 "ドネイトパズル": "Donation puzzle",
 "ドネイトパズル。くぼみをミノでふさいで屋根にし、Tスピンダブルを打つ問題を自動で作ります。できなければ「答えを見る」で手順が出ます": "Donation puzzle. It builds a problem where you cover a pit with a piece to make a roof, then score a T-spin double. If you get stuck, Show the answer lays out the solution.",
+"ドネイトパズルに「ライン消去なし」を追加。ONにすると、答えの手順で準備のミノがラインを消さない問題だけが出る（Tスピンで2ライン以上・ドネイトの条件はこれまでどおり）。難しさの下のボタンで切り替え、設定は保存される": "Added “No line clears” to the Donation puzzle. When on, only problems whose answer has the setup pieces clear no lines are given (the T-spin still clears two or more lines, and the donation conditions are unchanged). Toggle it with the button under the difficulty buttons; the setting is saved.",
 "ドラッグ＆ドロップ／貼り付けも可": "Drag and drop or paste works too",
 "ハードドロップ": "Hard drop",
 "ハードドロップなどで次のミノに切り替わった時点で左右が押されていれば、そのまま自動連打を引き継ぐようにした（spawn() で resumeDAS()）": "If left or right is already held when the next piece appears, auto-shift now carries straight on (resumeDAS() in spawn()).",
@@ -1366,6 +1369,7 @@ const I18N_EN = {
 "ラインを消したミノを置いたときは、せりあがりを次に置くまで保留します": "When a piece clears lines, garbage is held back until the next piece is locked.",
 "ラインを消す回数が少ない順に並べ、同じならソフトドロップが少ない順にします。OFFにすると見つけた順のまま出します": "Sorts by the fewest line clears, then by the fewest soft drops. When off, solutions are listed in the order found.",
 "ライン数の表示を左の枠から盤面の上へ移した（スマホ版と同じ形）": "Moved the line count from the left panel to above the board, as on mobile.",
+"ライン消去なし": "No line clears",
 "ライン消去中はせりあがりしない": "No garbage while clearing lines",
 "ライン設定": "Line settings",
 "ランダム": "Random",
@@ -1428,6 +1432,7 @@ const I18N_EN = {
 "出す前に、その7個で本当にパフェが作れることを探索で確かめている（作れない並びは引き直す）。「答えを見る」で手順が出る。左右反転は設定に従い、反転すると残りはT・O・Lになる（Iミノホールドの設定は使わない）": "Before a problem is shown, a search checks that those seven pieces really can make a Perfect Clear (otherwise the order is redrawn). Show the answer lays out the solution. Mirroring follows the setting, and when mirrored the leftovers are T, O and L (the I-in-hold setting is not used).",
 "出す前に、手順どおりに置けば必ず解けることを確かめている。詰まったら「答えを見る」で手順が出る。問題は遊んでいるあいだに裏で先に作るので、「次の問題」はすぐ出る（PC版・スマホ版とも）": "Every problem is checked to be solvable before it is shown, and Show the answer lays out the solution. Problems are built in the background while you play, so Next problem comes up right away (desktop and mobile).",
 "出現位置がふさがっているときに、1段上（21段目）に出すようにした。真ん中の20段目が埋まっていても、ぷよテトと同じようにその上にミノが出るので、すぐにゲームオーバーにならない（PC版・スマホ版とも）": "When the spawn position is blocked, the piece now appears one row higher (row 21). With the middle of row 20 filled the piece still comes out above it, just as in Puyo Puyo Tetris, instead of ending the game at once (both the desktop and mobile builds).",
+"切り替えると、先に作ってあった問題は捨てて、新しい設定で作り直す。自分で準備中にラインを消しても失敗にはならず、TSD以上を打てばクリア。OFFのときはこれまでと同じ": "Switching it discards the problems prepared in advance and builds new ones with the new setting. Clearing lines yourself during setup is not a failure — you still clear the problem by landing a TSD or better. With it off, nothing changes.",
 "初期値に戻す": "Reset to default",
 "判定": "Check",
 "判定の結果に手数も出すようにした（「パフェできます（7手・106ms）」）": "The check result now includes the number of moves (\"Perfect Clear possible (7 moves, 106ms)\").",
@@ -2743,7 +2748,7 @@ if (document.readyState === 'loading') {
         <tr><th>パフェパズル</th>
             <td>パフェができる問題を自動で作ります。難しさを選べ、「前の問題」「次の問題」「答えを見る」で進めます</td></tr>
         <tr><th>ドネイトパズル</th>
-            <td>くぼみをミノでふさいで屋根にし、Tスピンダブルを打つ問題。打ったあと、ふさいだ穴がまた開くのがドネイト。難しさ（準備のミノの数）を選べ、「前の問題」「次の問題」「答えを見る」で進めます</td></tr>
+            <td>くぼみをミノでふさいで屋根にし、Tスピンダブルを打つ問題。打ったあと、ふさいだ穴がまた開くのがドネイト。難しさ（準備のミノの数）を選べ、「前の問題」「次の問題」「答えを見る」で進めます。「ライン消去なし」をONにすると、準備のミノでラインを消さない問題だけが出ます</td></tr>
         <tr><th>パフェ探索</th>
             <td>いまの地形と、操作中・HOLD・NEXTのミノだけでパーフェクトクリアができるかを調べます</td></tr>
         <tr><th>手順を見る</th>
@@ -2839,6 +2844,7 @@ if (document.readyState === 'loading') {
     </div>
     <div class="cfg-pane" id="aboutPaneLog">
     <div class="ver-log">
+<div class="vl-item"><div class="vl-head"><span class="vl-no">v2.20.0 / 2.19.0</span><span class="vl-date">2026-11-28</span></div><ul><li>ドネイトパズルに「ライン消去なし」を追加。ONにすると、答えの手順で準備のミノがラインを消さない問題だけが出る（Tスピンで2ライン以上・ドネイトの条件はこれまでどおり）。難しさの下のボタンで切り替え、設定は保存される</li><li>切り替えると、先に作ってあった問題は捨てて、新しい設定で作り直す。自分で準備中にラインを消しても失敗にはならず、TSD以上を打てばクリア。OFFのときはこれまでと同じ</li></ul></div>
 <div class="vl-item"><div class="vl-head"><span class="vl-no">v2.19.0 / 2.18.0</span><span class="vl-date">2026-11-28</span></div><ul><li>パフェパズルに「ILSZパフェ積み」を追加。左にL・S・Z、右端に縦のIを置いた形（空き24マス）から始め、6手でパフェを作る。配られるのは、1巡目の残りのT・O・Jを順番ランダムに並べたものと、続く巡のミノ4個の計7個で、ホールドも使える</li><li>出す前に、その7個で本当にパフェが作れることを探索で確かめている（作れない並びは引き直す）。「答えを見る」で手順が出る。左右反転は設定に従い、反転すると残りはT・O・Lになる（Iミノホールドの設定は使わない）</li></ul></div>
 <div class="vl-item"><div class="vl-head"><span class="vl-no">v2.18.0 / 2.17.0</span><span class="vl-date">2026-11-28</span></div><ul><li>「ドネイトパズル」を追加。くぼみをミノでふさいで屋根にし、Tスピンダブルを打つ問題を自動で出す。打ったあと、ふさいだ穴がまた開くのがドネイト。難しさは準備のミノの数で、やさしい2個／ふつう3個／むずかしい4個から選べる</li><li>出す前に、手順どおりに置けば必ず解けることを確かめている。詰まったら「答えを見る」で手順が出る。問題は遊んでいるあいだに裏で先に作るので、「次の問題」はすぐ出る（PC版・スマホ版とも）</li></ul></div>
 <div class="vl-item vl-patch"><div class="vl-head"><span class="vl-no">v2.17.1 / 2.16.1</span><span class="vl-date">2026-11-16</span></div><ul><li>スマホ版のせりあがりで、2段以上まとめて上がるときの穴継続率をPC版と同じにした。「複数段にする」がOFFでも、ライン設定の「複数段のときの穴継続率」を使う</li></ul></div>
@@ -5318,6 +5324,11 @@ const DONATE_LEVELS = [
   { id:'hard',   name:'むずかしい', give:4 },
 ];
 const DONATE_KEY = 'tetren_donate_level';
+const DONATE_NOCLEAR_KEY = 'tetren_donate_noclear';   // 「ライン消去なし」（'1'＝ON）
+let donateNoclear = (function () {
+  try { return localStorage.getItem(DONATE_NOCLEAR_KEY) === '1'; } catch (e) {}
+  return false;
+})();
 let donateId = (function () {
   try { const v = localStorage.getItem(DONATE_KEY); if (DONATE_LEVELS.some(l => l.id === v)) return v; } catch (e) {}
   return 'normal';
@@ -5368,7 +5379,7 @@ function donateBits(grid, rows) {
 // （k=1 だと、1個のミノで「穴をふさぐ」と「屋根になる」を同時にやることになり、
 //   実測では2700地形を探しても1つも無かった。そのため最少は2個）
 // 見つかれば { types:[準備のミノ…], path:[手…（最後がT）] }。なければ null
-function donateSearch(f0, k, deadline) {
+function donateSearch(f0, k, deadline, noclear) {
   const H = f0.length, cache = new Map();
   const bitAt = (f, r, c) => !!(f[r] & (1 << c));
   // 準備なしでTだけでTSDが打てる問題はつまらないので捨てる
@@ -5463,6 +5474,7 @@ function donateSearch(f0, k, deadline) {
       const list = shuffle(pcPlacements(f, type, cache).slice());
       for (const pl of list) {
         if (pl.holes > 3) continue;
+        if (noclear && pl.clears > 0) continue;   // 「ライン消去なし」: 準備のミノでラインを消す置き方は捨てる
         path.push({ type, cells: pl.cells, clears: pl.clears, soft: pl.soft, vertI: pl.vertI, tspin: null });
         rec(pl.g, depth + 1, advance(xs, pl.cells, clearedRows(f, pl.cells)), pl.holes);
         path.pop();
@@ -5484,7 +5496,7 @@ function donateMirror(p) {
   return {
     rows: p.rows, grid: p.grid.map(flipRow), give: p.give.map(sw), hold: null,
     donate: {
-      level: p.donate.level, x: [p.donate.x[0], COLS - 1 - p.donate.x[1]],
+      level: p.donate.level, noclear: p.donate.noclear, x: [p.donate.x[0], COLS - 1 - p.donate.x[1]],
       path: p.donate.path.map(m => ({ ...m, type: sw(m.type), cells: m.cells.map(([r, c]) => [r, COLS - 1 - c]) })),
     },
   };
@@ -5499,10 +5511,10 @@ function donateMake(lv, budget) {
     if (!tr) continue;
     donateStat.tried++;
     const f0 = donateBits(tr.grid, tr.rows);
-    const r = donateSearch(f0, lv.give, Math.min(limit, performance.now() + 40 * lv.give));
+    const r = donateSearch(f0, lv.give, Math.min(limit, performance.now() + 40 * lv.give), !!lv.noclear);
     if (!r) continue;
     let p = { rows: tr.rows, grid: tr.grid, give: r.types.concat(['T']), hold: null,
-              donate: { level: lv.id, path: r.path, x: r.x } };
+              donate: { level: lv.id, noclear: !!lv.noclear, path: r.path, x: r.x } };
     if (Math.random() < 0.5) p = donateMirror(p);
     donateStat.made++; donateStat.ms += performance.now() - t0;
     return p;
@@ -5523,7 +5535,7 @@ function donateWorkerMain() {
   let job = null;
   const step = () => {
     const j = job; if (!j) return;
-    const p = donateMake({ id: j.level, give: j.give }, 400);
+    const p = donateMake({ id: j.level, give: j.give, noclear: j.noclear }, 400);
     if (job !== j) return;
     if (p) { postMessage({ seq: j.seq, level: j.level, p: p }); if (--j.want <= 0) { job = null; return; } }
     setTimeout(step, 0);
@@ -5546,7 +5558,7 @@ function donateSrc() {
     '(' + donateWorkerMain.toString() + ')();',
   ].join('\n');
 }
-function donateLevel() { return DONATE_LEVELS.find(x => x.id === donateId) || DONATE_LEVELS[1]; }
+function donateLevel() { return { ...(DONATE_LEVELS.find(x => x.id === donateId) || DONATE_LEVELS[1]), noclear: donateNoclear }; }
 // 控えが足りなければ、Worker に作ってもらう
 function donatePrefetch() {
   if (puzzleKind !== 'donate') return;
@@ -5567,7 +5579,7 @@ function donatePrefetch() {
     } catch (e) { donateWorker = null; donateBroken = true; return; }
   }
   const lv = donateLevel();
-  donateWorker.postMessage({ seq: donateSeq, level: lv.id, give: lv.give, want: want });
+  donateWorker.postMessage({ seq: donateSeq, level: lv.id, give: lv.give, noclear: donateNoclear, want: want });
 }
 // 問題ができるまで待つ。そのあいだ盤面は止めておき、長くかかったら「作れませんでした」を出す
 function donateWait() {
@@ -5617,6 +5629,16 @@ function donateNext() {
 function setDonateLevel(id) {
   donateId = id;
   try { localStorage.setItem(DONATE_KEY, id); } catch (e) {}
+  donateRestart();
+}
+// 「ライン消去なし」の切り替え
+function setDonateNoclear(on) {
+  donateNoclear = !!on;
+  try { localStorage.setItem(DONATE_NOCLEAR_KEY, donateNoclear ? '1' : '0'); } catch (e) {}
+  donateRestart();
+}
+// 設定が変わったとき: 先に作ってあった問題は捨てて、新しい設定で作り直す
+function donateRestart() {
   donateReset();
   puzzleLog = []; puzzleAt = -1;      // 別の難しさの問題が混ざらないように控えを捨てる
   if (puzzleMode && puzzleKind === 'donate') { donateNext(); } else renderDonateLevels();
@@ -5695,6 +5717,13 @@ function renderDonateLevels() {
     b.addEventListener('click', () => setDonateLevel(lv.id));
     box.appendChild(b);
   }
+  const nb = document.createElement('button');
+  nb.className = 'rand-num donate-opt' + (donateNoclear ? ' sel' : '');
+  nb.style.marginTop = '2px';
+  nb.textContent = T('ライン消去なし');
+  nb.title = T('ONにすると、準備のミノでラインを消さない問題だけを出します');
+  nb.addEventListener('click', () => setDonateNoclear(!donateNoclear));
+  box.appendChild(nb);
 }
 function stopDonate() { donateReset(); donateLast = null; }
 // ===== /ドネイトパズル（生成） =====
@@ -9909,7 +9938,7 @@ function switchAboutTab(name){
   }
 }
 function closeAbout(){ document.getElementById('aboutOverlay').classList.remove('open'); }
-const APP_VERSION = '2.19.0';
+const APP_VERSION = '2.20.0';
 (function showVersion(){
   const el = document.getElementById('verLabel');
   if(!el) return;
